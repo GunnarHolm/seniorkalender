@@ -9,7 +9,6 @@ TZ = ZoneInfo("Europe/Stockholm")
 LAT = 59.2648
 LON = 18.4301
 
-# Temperatur.nu API 1.20 (osignerat anrop för eget bruk, max 1 anrop per 30 min)
 TNU_PRIMARY_URL = "https://api.temperatur.nu/tnu_1.20.php?p=ingarostrand&cli=seniorkalender_ingaro"
 TNU_NEARBY_URL = (
     f"https://api.temperatur.nu/tnu_1.20.php?lat={LAT}&lon={LON}"
@@ -23,8 +22,10 @@ METEO_URL = (
     "&timezone=Europe%2FStockholm&forecast_days=2"
 )
 
-NYHETS_KALLOR = [
-    "https://api.sr.se/api/rss/program/83?format=145",
+# Ekot direkt-API (program 83) + SR generella nyhets-API + RSS-fallbacks
+SR_EKOT_JSON_URL = "https://api.sr.se/api/v2/news?programid=83&format=json&size=15"
+SR_ALL_JSON_URL = "https://api.sr.se/api/v2/news?format=json&size=15"
+NYHETS_RSS_KALLOR = [
     "https://api.sr.se/api/rss/program/83",
     "https://www.svt.se/nyheter/rss.xml",
 ]
@@ -64,24 +65,21 @@ def las_tnu_station(url: str):
 
 
 def hamta_utetemp_tnu():
-    # 1. Förstahandsval: Ingaröstrand
     try:
         varde, namn = las_tnu_station(TNU_PRIMARY_URL)
         if varde is not None:
-            print(f"Utetemp från temperatur.nu ({namn}): {varde} °C")
+            print(f"Utetemp fran temperatur.nu ({namn}): {varde} C")
             return varde, namn
-        print("Ingaröstrand saknade färskt värde (N/A), provar närliggande mätpunkter...")
     except Exception as e:
-        print(f"Kunde inte nå Ingaröstrand på temperatur.nu: {e}")
+        print(f"Kunde inte na Ingarostrand pa temperatur.nu: {e}")
 
-    # 2. Fallback 1: Närmaste aktiva mätstation på temperatur.nu (t.ex. Värmdö/Mörtnäs/Djurö)
     try:
         varde, namn = las_tnu_station(TNU_NEARBY_URL)
         if varde is not None:
-            print(f"Utetemp fallback från temperatur.nu ({namn}): {varde} °C")
+            print(f"Utetemp fallback fran temperatur.nu ({namn}): {varde} C")
             return varde, namn
     except Exception as e:
-        print(f"Kunde inte nå närliggande temperatur.nu-stationer: {e}")
+        print(f"Kunde inte na narliggande temperatur.nu-stationer: {e}")
 
     return None, None
 
@@ -124,9 +122,62 @@ def hamta_vader():
     return meteo_temp, prognos
 
 
+def parsa_sr_datum(pub: str):
+    if not pub:
+        return None
+    if "/Date(" in pub:
+        try:
+            ms_str = pub.split("/Date(")[1].split(")")[0].split("+")[0].split("-")[0]
+            return datetime.fromtimestamp(int(ms_str) / 1000.0, tz=TZ)
+        except Exception:
+            return None
+    try:
+        return datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(TZ)
+    except Exception:
+        return None
+
+
+def hamta_nyheter_sr_json(url: str, max_antal: int) -> list:
+    cache_bust = int(datetime.now().timestamp())
+    full_url = f"{url}&_={cache_bust}"
+    req = urllib.request.Request(
+        full_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
+            "Accept": "application/json",
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache"
+        }
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    poster = []
+    for item in data.get("articles", []):
+        titel = (item.get("title") or "").strip()
+        if not titel:
+            continue
+
+        pub = str(item.get("publisheddateutc") or item.get("updateddateutc") or "")
+        dt = parsa_sr_datum(pub)
+        poster.append((dt, titel))
+
+    # Sortera alltid nyast forst ifall API:et returnerar blandad ordning
+    poster.sort(key=lambda x: x[0] if x[0] is not None else datetime.min.replace(tzinfo=TZ), reverse=True)
+
+    nyheter = []
+    for dt, titel in poster[:max_antal]:
+        nyheter.append({
+            "tid": dt.strftime("%H:%M") if dt else "",
+            "rubrik": titel
+        })
+
+    return nyheter
+
+
 def parsa_rss(xml_data: bytes, max_antal: int) -> list:
     root = ET.fromstring(xml_data)
-    nyheter = []
+    poster = []
 
     items = [el for el in root.iter() if el.tag.endswith("item") or el.tag.endswith("entry")]
 
@@ -142,44 +193,58 @@ def parsa_rss(xml_data: bytes, max_antal: int) -> list:
         if not titel:
             continue
 
-        tid_str = ""
+        dt = None
         if pub_date:
             for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%Y-%m-%dT%H:%M:%S%z"):
                 try:
                     dt = datetime.strptime(pub_date, fmt).astimezone(TZ)
-                    tid_str = dt.strftime("%H:%M")
                     break
                 except ValueError:
                     pass
+        poster.append((dt, titel))
 
+    poster.sort(key=lambda x: x[0] if x[0] is not None else datetime.min.replace(tzinfo=TZ), reverse=True)
+
+    nyheter = []
+    for dt, titel in poster[:max_antal]:
         nyheter.append({
-            "tid": tid_str,
+            "tid": dt.strftime("%H:%M") if dt else "",
             "rubrik": titel
         })
-        if len(nyheter) >= max_antal:
-            break
 
     return nyheter
 
 
 def hamta_nyheter(max_antal=4):
-    for url in NYHETS_KALLOR:
+    for url in (SR_EKOT_JSON_URL, SR_ALL_JSON_URL):
         try:
+            nyheter = hamta_nyheter_sr_json(url, max_antal)
+            if nyheter:
+                print(f"Hamtade {len(nyheter)} nyheter fran {url} (senaste: {nyheter[0]['tid']})")
+                return nyheter
+        except Exception as e:
+            print(f"SR JSON API misslyckades for {url}: {e}")
+
+    for url in NYHETS_RSS_KALLOR:
+        try:
+            cache_bust = int(datetime.now().timestamp())
+            sep = "&" if "?" in url else "?"
             req = urllib.request.Request(
-                url,
+                f"{url}{sep}_={cache_bust}",
                 headers={
                     "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
-                    "Accept": "application/rss+xml, application/xml, text/xml, */*"
+                    "Accept": "application/rss+xml, application/xml, text/xml, */*",
+                    "Cache-Control": "no-cache"
                 }
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_data = resp.read()
             nyheter = parsa_rss(xml_data, max_antal)
             if nyheter:
-                print(f"Hämtade {len(nyheter)} nyheter från {url}")
+                print(f"Hamtade {len(nyheter)} nyheter fran {url} (senaste: {nyheter[0]['tid']})")
                 return nyheter
         except Exception as e:
-            print(f"Kunde inte hämta från {url}: {e}")
+            print(f"Kunde inte hamta fran {url}: {e}")
 
     return []
 
@@ -194,11 +259,9 @@ def main():
     meteo_temp, vader = hamta_vader()
     utetemp, temp_kalla = hamta_utetemp_tnu()
 
-    # Fallback 2: Om hela temperatur.nu skulle ligga nere används Open-Meteo
     if utetemp is None:
         utetemp = meteo_temp
         temp_kalla = "Open-Meteo (fallback)"
-        print(f"Utetemp fallback från Open-Meteo: {utetemp} °C")
 
     nyheter = hamta_nyheter(4)
 
@@ -213,7 +276,7 @@ def main():
 
     with open("kalender.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False, indent=2)
-    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} °C från {temp_kalla})")
+    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} C fran {temp_kalla}, {len(nyheter)} nyheter)")
 
 
 if __name__ == "__main__":
