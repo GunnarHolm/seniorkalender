@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-10 22:33",
-  "utetemp": 0.4,
+  "uppdaterad": "2026-12-10 22:39",
+  "utetemp": 0.5,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "namn": "Elvira",
-      "fodd": "2004-04-25"
+      "fodd": "2007-04-25"
     },
     {
       "namn": "Valter",
@@ -42,32 +42,36 @@
     {
       "namn": "Vidar",
       "fodd": "2016-08-03"
+    },
+    {
+      "namn": "Berit",
+      "fodd": "1931-04-30"
     }
   ],
   "vader": [
     {
-      "tid": "01:00",
-      "temp": 1,
+      "tid": "02:00",
+      "temp": 0,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.1
     },
     {
-      "tid": "07:00",
+      "tid": "08:00",
       "temp": 0,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
+      "tid": "14:00",
       "temp": 0,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
+      "tid": "20:00",
       "temp": 0,
       "ikon": "regn",
-      "nederbord": 0.6
+      "nederbord": 0.9
     }
   ],
   "nyheter": [
