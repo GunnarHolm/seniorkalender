@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-10 19:32",
+  "uppdaterad": "2026-12-10 20:28",
   "utetemp": -1.4,
   "fodelsedagar": [
     {
@@ -25,29 +25,46 @@
   ],
   "vader": [
     {
-      "tid": "22:00",
-      "temp": -1,
-      "ikon": "sno",
-      "nederbord": 0.2
-    },
-    {
-      "tid": "04:00",
+      "tid": "23:00",
       "temp": 0,
       "ikon": "sno",
-      "nederbord": 0.1
+      "nederbord": 0.7
     },
     {
-      "tid": "10:00",
-      "temp": 0,
-      "ikon": "sno",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "16:00",
+      "tid": "05:00",
       "temp": 0,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "11:00",
+      "temp": 0,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "17:00",
+      "temp": 0,
+      "ikon": "regn",
+      "nederbord": 0.2
     }
   ],
-  "nyheter": []
+  "nyheter": [
+    {
+      "tid": "18:57",
+      "rubrik": "AFD börjar avveckla public service"
+    },
+    {
+      "tid": "18:04",
+      "rubrik": "Dödstalet stiger efter ukrainsk attack mot rysk hamnstad"
+    },
+    {
+      "tid": "17:46",
+      "rubrik": "Fredspristagaren kritiserar USA:s sanktioner mot ICC"
+    },
+    {
+      "tid": "16:54",
+      "rubrik": "Hundratals har fått skjuta upp elfakturan"
+    }
+  ]
 }
