@@ -1,0 +1,36 @@
+name: Uppdatera kalenderdata
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  push:
+    paths:
+      - 'fodelsedagar.json'
+      - 'uppdatera.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut repo
+        uses: actions/checkout@v4
+
+      - name: Konfigurera Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kör uppdateringsskript
+        run: python uppdatera.py
+
+      - name: Spara kalender.json till repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add kalender.json
+          git diff --staged --quiet || git commit -m "Uppdatera väder och nyheter"
+          git push
