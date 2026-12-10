@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-10 22:03",
-  "utetemp": 0.3,
+  "uppdaterad": "2026-12-10 22:13",
+  "utetemp": 0.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -52,20 +52,20 @@
   ],
   "nyheter": [
     {
-      "tid": "21:52",
-      "rubrik": "Presentkort fungerar inte: ”Totalt hackat”"
-    },
-    {
-      "tid": "21:45",
+      "tid": "22:06",
       "rubrik": "Gadi Eisenkot blir ny premiärminister i Israel"
     },
     {
-      "tid": "21:12",
-      "rubrik": "Ursula von der Leyen kandiderar inte igen"
+      "tid": "21:56",
+      "rubrik": "Expert: Så kan regeringsskiftet påverka kriget i Gaza"
     },
     {
-      "tid": "21:31",
-      "rubrik": "Prisbelönte journalisten Bengt Therner är död"
+      "tid": "21:52",
+      "rubrik": "Presentkort fungerar inte – mitt i julhandeln: ”Totalt hackat”"
+    },
+    {
+      "tid": "21:28",
+      "rubrik": "Journalisten Bengt Therner är död"
     }
   ]
 }
