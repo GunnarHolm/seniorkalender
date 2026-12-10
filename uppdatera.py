@@ -9,14 +9,19 @@ TZ = ZoneInfo("Europe/Stockholm")
 LAT = 59.2648
 LON = 18.4301
 
-# Open-Meteo API (global CDN utan geo-blockering, med SMHI-stöd & WMO-väderkoder)
 METEO_URL = (
     f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
     "&current=temperature_2m"
     "&hourly=temperature_2m,precipitation,weather_code"
     "&timezone=Europe%2FStockholm&forecast_days=2"
 )
-SR_RSS_URL = "https://api.sr.se/api/rss/program/83"
+
+# SR Ekot text-RSS (med reservkällor om någon skulle svara tomt)
+NYHETS_KALLOR = [
+    "https://api.sr.se/api/rss/program/83?format=145",
+    "https://api.sr.se/api/rss/program/83",
+    "https://www.svt.se/nyheter/rss.xml",
+]
 
 
 def wmo_till_ikon(code: int) -> str:
@@ -73,27 +78,34 @@ def hamta_vader():
     return utetemp, prognos
 
 
-def hamta_nyheter(max_antal=4):
-    req = urllib.request.Request(SR_RSS_URL, headers={"User-Agent": "Seniorkalender/1.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
-
+def parsa_rss(xml_data: bytes, max_antal: int) -> list:
     root = ET.fromstring(xml_data)
     nyheter = []
 
-    for item in root.findall("./channel/item"):
-        titel = (item.findtext("title") or "").strip()
-        pub_date = (item.findtext("pubDate") or "").strip()
+    # Stöd både vanlig RSS (<item>) och Atom (<entry>) utan namespace-strul
+    items = [el for el in root.iter() if el.tag.endswith("item") or el.tag.endswith("entry")]
+
+    for item in items:
+        titel = ""
+        pub_date = ""
+        for child in item:
+            if child.tag.endswith("title") and child.text:
+                titel = child.text.strip()
+            elif (child.tag.endswith("pubDate") or child.tag.endswith("updated") or child.tag.endswith("published")) and child.text:
+                pub_date = child.text.strip()
+
         if not titel:
             continue
 
         tid_str = ""
         if pub_date:
-            try:
-                dt = datetime.strptime(pub_date, "%a, %d %b %Y %H:%M:%S %z").astimezone(TZ)
-                tid_str = dt.strftime("%H:%M")
-            except ValueError:
-                pass
+            for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%Y-%m-%dT%H:%M:%S%z"):
+                try:
+                    dt = datetime.strptime(pub_date, fmt).astimezone(TZ)
+                    tid_str = dt.strftime("%H:%M")
+                    break
+                except ValueError:
+                    pass
 
         nyheter.append({
             "tid": tid_str,
@@ -103,6 +115,30 @@ def hamta_nyheter(max_antal=4):
             break
 
     return nyheter
+
+
+def hamta_nyheter(max_antal=4):
+    for url in NYHETS_KALLOR:
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
+                    "Accept": "application/rss+xml, application/xml, text/xml, */*"
+                }
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            nyheter = parsa_rss(xml_data, max_antal)
+            if nyheter:
+                print(f"Hämtade {len(nyheter)} nyheter från {url}")
+                return nyheter
+            else:
+                print(f"Tomt flöde från {url}")
+        except Exception as e:
+            print(f"Kunde inte hämta från {url}: {e}")
+
+    return []
 
 
 def main():
@@ -125,7 +161,7 @@ def main():
 
     with open("kalender.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False, indent=2)
-    print("Klart! Sparade kalender.json")
+    print(f"Klart! Sparade kalender.json ({len(nyheter)} nyheter)")
 
 
 if __name__ == "__main__":
