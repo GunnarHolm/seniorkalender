@@ -8,59 +8,62 @@ TZ = ZoneInfo("Europe/Stockholm")
 
 LAT = 59.2648
 LON = 18.4301
-SMHI_HOST = "opendata-download-metfcst.smhi.se"
-SMHI_URL = (
-    f"https://{SMHI_HOST}/api/category/snow1g/version/1"
-    f"/geotype/point/lon/{LON}/lat/{LAT}/data.json"
+
+# Open-Meteo API (global CDN utan geo-blockering, med SMHI-stöd & WMO-väderkoder)
+METEO_URL = (
+    f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
+    "&current=temperature_2m"
+    "&hourly=temperature_2m,precipitation,weather_code"
+    "&timezone=Europe%2FStockholm&forecast_days=2"
 )
 SR_RSS_URL = "https://api.sr.se/api/rss/program/83"
 
 
-def smhi_till_ikon(symbol_code: int) -> str:
-    if symbol_code in (1, 2):
+def wmo_till_ikon(code: int) -> str:
+    if code in (0, 1):
         return "sol"
-    if symbol_code in (3, 4):
+    if code == 2:
         return "halvklart"
-    if symbol_code in (5, 6, 7):
+    if code in (3, 45, 48):
         return "moln"
-    if symbol_code in (8, 9, 10, 18, 19, 20):
+    if code in (51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82):
         return "regn"
-    if symbol_code in (11, 21):
-        return "aska"
-    if symbol_code in (12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27):
+    if code in (71, 73, 75, 77, 85, 86):
         return "sno"
+    if code in (95, 96, 99):
+        return "aska"
     return "moln"
 
 
 def hamta_vader():
-    print(f"Hämtar SMHI från: {SMHI_URL}")
-    req = urllib.request.Request(SMHI_URL, headers={"User-Agent": "Seniorkalender/1.0"})
+    req = urllib.request.Request(METEO_URL, headers={"User-Agent": "Seniorkalender/1.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
-    nu = datetime.now(TZ)
-    utetemp = None
+    nu = datetime.now(TZ).replace(tzinfo=None)
+    utetemp = round(float(data.get("current", {}).get("temperature_2m", 0.0)), 1)
+
+    hourly = data.get("hourly", {})
+    tider = hourly.get("time", [])
+    temperaturer = hourly.get("temperature_2m", [])
+    nederborder = hourly.get("precipitation", [])
+    koder = hourly.get("weather_code", [])
+
     prognos = []
     valda_timmar = set()
 
-    for serie in data.get("timeSeries", []):
-        dt_utc = datetime.fromisoformat(serie["time"].replace("Z", "+00:00"))
-        dt_lokal = dt_utc.astimezone(TZ)
+    for i, t_str in enumerate(tider):
+        dt_lokal = datetime.fromisoformat(t_str)
         diff_timmar = (dt_lokal - nu).total_seconds() / 3600.0
 
-        params = serie.get("data", {})
-
-        if utetemp is None and diff_timmar >= -1.0:
-            utetemp = round(float(params.get("air_temperature", 0.0)), 1)
-
         for mal in (3, 9, 15, 21):
-            if mal not in valda_timmar and abs(diff_timmar - mal) <= 1.5:
+            if mal not in valda_timmar and abs(diff_timmar - mal) <= 0.6:
                 valda_timmar.add(mal)
                 prognos.append({
                     "tid": dt_lokal.strftime("%H:%M"),
-                    "temp": round(float(params.get("air_temperature", 0.0))),
-                    "ikon": smhi_till_ikon(int(params.get("symbol_code", 5))),
-                    "nederbord": round(float(params.get("precipitation_amount_mean", 0.0)), 1)
+                    "temp": round(float(temperaturer[i])),
+                    "ikon": wmo_till_ikon(int(koder[i])),
+                    "nederbord": round(float(nederborder[i]), 1)
                 })
                 break
 
@@ -71,7 +74,6 @@ def hamta_vader():
 
 
 def hamta_nyheter(max_antal=4):
-    print(f"Hämtar SR från: {SR_RSS_URL}")
     req = urllib.request.Request(SR_RSS_URL, headers={"User-Agent": "Seniorkalender/1.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         xml_data = resp.read()
