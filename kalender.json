@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-10 22:15",
+  "uppdaterad": "2026-12-10 22:33",
   "utetemp": 0.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
@@ -22,6 +22,26 @@
     {
       "namn": "Johan",
       "fodd": "1979-05-09"
+    },
+    {
+      "namn": "Elvira",
+      "fodd": "2004-04-25"
+    },
+    {
+      "namn": "Valter",
+      "fodd": "2010-03-27"
+    },
+    {
+      "namn": "Greta",
+      "fodd": "2012-04-05"
+    },
+    {
+      "namn": "Knut",
+      "fodd": "2014-01-28"
+    },
+    {
+      "namn": "Vidar",
+      "fodd": "2016-08-03"
     }
   ],
   "vader": [
@@ -52,6 +72,10 @@
   ],
   "nyheter": [
     {
+      "tid": "22:18",
+      "rubrik": "Nobelpristagaren om festen: Helt fantastisk"
+    },
+    {
       "tid": "22:06",
       "rubrik": "Gadi Eisenkot blir ny premiärminister i Israel"
     },
@@ -62,10 +86,6 @@
     {
       "tid": "21:52",
       "rubrik": "Presentkort fungerar inte – mitt i julhandeln: ”Totalt hackat”"
-    },
-    {
-      "tid": "21:28",
-      "rubrik": "Journalisten Bengt Therner är död"
     }
   ]
 }
