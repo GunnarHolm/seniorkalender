@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-10 19:24",
-  "utetemp": -1.1,
+  "uppdaterad": "2026-12-10 19:32",
+  "utetemp": -1.4,
   "fodelsedagar": [
     {
       "namn": "Björn",
@@ -25,28 +25,28 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
+      "tid": "22:00",
       "temp": -1,
       "ikon": "sno",
       "nederbord": 0.2
     },
     {
-      "tid": "03:00",
-      "temp": 0,
-      "ikon": "sno",
-      "nederbord": 0.2
-    },
-    {
-      "tid": "09:00",
+      "tid": "04:00",
       "temp": 0,
       "ikon": "sno",
       "nederbord": 0.1
     },
     {
-      "tid": "15:00",
+      "tid": "10:00",
       "temp": 0,
       "ikon": "sno",
-      "nederbord": 0.3
+      "nederbord": 0.1
+    },
+    {
+      "tid": "16:00",
+      "temp": 0,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": []
