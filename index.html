@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seniorkalender – Ingarö</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #1e1e1e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: Helvetica, Arial, sans-serif;
+      padding: 16px;
+      color: #e0e0e0;
+    }
+    .frame {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .epaper {
+      width: 800px;
+      height: 480px;
+      background-color: #f9f9f7;
+      color: #111111;
+      border: 2px solid #222222;
+      position: relative;
+      display: flex;
+      user-select: none;
+    }
+    /* Vänster kolumn: x=0..375 */
+    .col-left {
+      width: 375px;
+      height: 100%;
+      padding: 16px 20px 10px 25px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .divider-v {
+      width: 2px;
+      background-color: #111111;
+      margin: 20px 0;
+      flex-shrink: 0;
+    }
+    /* Höger kolumn: x=377..800 */
+    .col-right {
+      flex: 1;
+      height: 100%;
+      padding: 24px 20px 12px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .clock {
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-note {
+      font-size: 14px;
+      min-height: 20px;
+      margin-top: 8px;
+      color: #333333;
+    }
+    .weekday-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-right: 6px;
+    }
+    .weekday {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .week-num {
+      font-size: 20px;
+      font-weight: 400;
+    }
+    .day-period {
+      font-size: 26px;
+      font-weight: 400;
+      margin-top: 8px;
+    }
+    .date-full {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .hline {
+      height: 1px;
+      background-color: #111111;
+      width: 100%;
+      margin: 14px 0;
+    }
+    .info-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .holiday {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .nameday {
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .birthday {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: 4px;
+    }
+    .temp-footer {
+      border-top: 1px solid #111111;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 26px;
+      font-weight: 700;
+      min-height: 46px;
+    }
+    /* Höger kolumn innehåll */
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #111111;
+    }
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 10px;
+      margin-bottom: 14px;
+      min-height: 112px;
+    }
+    .weather-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .w-time {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .w-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .w-temp {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .w-rain {
+      font-size: 13px;
+      margin-top: 2px;
+      min-height: 16px;
+    }
+    .news-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .news-item {
+      font-size: 18px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .meta-bar {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #aaaaaa;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .meta-bar button {
+      background: #333333;
+      color: #ffffff;
+      border: 1px solid #555555;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .meta-bar button:hover {
+      background: #444444;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="epaper">
+      <!-- Vänster kolumn -->
+      <div class="col-left">
+        <div class="clock" id="clock">--:--</div>
+        <div class="status-note" id="statusNote"></div>
+
+        <div class="weekday-row">
+          <span class="weekday" id="weekday">---</span>
+          <span class="week-num" id="weekNum">Vecka -</span>
+        </div>
+        <div class="day-period" id="dayPeriod">---</div>
+        <div class="date-full" id="dateFull">---</div>
+
+        <div class="hline"></div>
+
+        <div class="info-block">
+          <div class="holiday" id="holiday" style="display:none;"></div>
+          <div class="nameday" id="nameday">Namnsdag: ---</div>
+          <div class="birthday" id="birthday" style="display:none;"></div>
+        </div>
+
+        <div class="temp-footer" id="tempFooter">
+          <span id="inneTemp"></span>
+          <span id="uteTemp"></span>
+        </div>
+      </div>
+
+      <div class="divider-v"></div>
+
+      <!-- Höger kolumn -->
+      <div class="col-right">
+        <div class="section-title">Väder Ingarö</div>
+        <div class="weather-grid" id="weatherGrid"></div>
+
+        <div class="section-title">Nyheter (SR Ekot)</div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-bar">
+    <span id="lastUpdated">Hämtar kalender.json...</span>
+    <button onclick="hamtaData()">Uppdatera nu</button>
+  </div>
+
+  <script>
+    const VECKODAGAR = ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"];
+    const MANADER = [
+      "januari", "februari", "mars", "april", "maj", "juni",
+      "juli", "augusti", "september", "oktober", "november", "december"
+    ];
+
+    // Svenska namnsdagar (366 dagar, index 0 = 1 jan, index 59 = 29 feb)
+    const NAMNSDAGAR = [
+      "Nyårsdagen", "Svea", "Alfred, Alfrida", "Rut", "Hanna, Hannele",
+      "Kasper, Melker, Baltsar", "August, Augusta", "Erland", "Gunnar, Gunder", "Sigurd, Sigbritt",
+      "Jan, Jannike", "Frideborg, Fridolf", "Knut", "Felix, Felicia", "Laura, Lorentz",
+      "Hjalmar, Helmer", "Anton, Tony", "Hilda, Hildur", "Henrik", "Fabian, Sebastian",
+      "Agnes, Agneta", "Vincent, Viktor", "Frej, Freja", "Erika", "Paul, Pål",
+      "Bodil, Boel", "Göte, Göta", "Karl, Karla", "Diana", "Gunilla, Gunhild",
+      "Ivar, Joar",
+      "Max, Maximilian", "Kyndelsmässodagen", "Disa, Hjördis", "Ansgar, Anselm", "Agata, Agda",
+      "Dorotea, Doris", "Rikard, Dick", "Berta, Bert", "Fanny, Franciska", "Iris",
+      "Yngve, Inge", "Evelina, Evy", "Agne, Ove", "Valentin", "Sigfrid",
+      "Julia, Julius", "Alexandra, Sandra", "Frida, Fritiof", "Gabriella, Ella", "Vivianne",
+      "Hilding", "Pia", "Torsten, Torun", "Mattias, Mats", "Sigvard, Sivert",
+      "Torgny, Torkel", "Lage", "Maria", "Skottdagen",
+      "Albin, Elvira", "Ernst, Erna", "Gunborg, Gunvor", "Adrian, Adriana", "Tora, Tove",
+      "Ebba, Ebbe", "Camilla", "Siv", "Torbjörn, Torleif", "Edla, Ada",
+      "Edvin, Egon", "Viktoria", "Greger", "Matilda, Maud", "Kristoffer, Christel",
+      "Herbert, Gilbert", "Gertrud", "Edvard, Edmund", "Josef, Josefina", "Joakim, Kim",
+      "Bengt", "Kennet, Kent", "Gerda, Gerd", "Gabriel, Rafael", "Marie bebådelsedag",
+      "Emanuel", "Rudolf, Ralf", "Malkolm, Morgan", "Jonas, Jens", "Holger, Holmfrid",
+      "Ester",
+      "Harald, Hervor", "Gudmund, Ingemund", "Ferdinand, Nanna", "Marianne, Marlene", "Irene, Irja",
+      "Vilhelm, William", "Irma, Irmelin", "Nadja, Tanja", "Otto, Ottilia", "Ingvar, Ingvor",
+      "Ulf, Ylva", "Liv", "Artur, Douglas", "Tiburtius", "Olivia, Oliver",
+      "Patrik, Patricia", "Elias, Elis", "Valdemar, Volmar", "Olaus, Ola", "Amalia, Amelie",
+      "Anneli, Annika", "Allan, Glenn", "Georg, Göran", "Vega", "Markus",
+      "Teresia, Terese", "Engelbrekt", "Ture, Tyra", "Tyko", "Mariana",
+      "Valborg", "Filip, Filippa", "John, Jane", "Monika, Mona", "Gotthard, Erhard",
+      "Marit, Rita", "Carina, Carita", "Åke", "Reidar, Reidun", "Esbjörn, Styrbjörn",
+      "Märta, Märit", "Charlotta, Lotta", "Linnea, Linn", "Halvard, Halvar", "Sofia, Sonja",
+      "Ronald, Ronny", "Rebecka, Ruben", "Erik", "Maj, Majken", "Karolina, Carola",
+      "Konstantin, Conny", "Hemming, Henning", "Desideria, Desirée", "Ivan, Vanja", "Urban",
+      "Vilhelmina, Vilma", "Beda, Blenda", "Ingeborg, Borghild", "Yvonne, Jeanette", "Vera, Veronika",
+      "Petronella, Pernilla",
+      "Gun, Gunnel", "Rutger, Roger", "Ingemar, Gudmar", "Solbritt, Solveig", "Bo",
+      "Gustav, Gösta", "Robert, Robin", "Eivor, Majvor", "Börje, Birger", "Svante, Boris",
+      "Bertil, Berthold", "Eskil", "Aina, Aino", "Håkan, Hakon", "Margit, Margot",
+      "Axel, Axelina", "Torborg, Torvald", "Björn, Bjarne", "Germund, Görel", "Linda",
+      "Alf, Alvar", "Paulina, Paula", "Adolf, Alice", "Johannes Döparens dag", "David, Salomon",
+      "Rakel, Lea", "Selma, Fingal", "Leo", "Peter, Petra", "Elof, Leif",
+      "Aron, Mirjam", "Rosa, Rosita", "Aurora", "Ulrika, Ulla", "Laila, Ritva",
+      "Esaias, Jessika", "Klas", "Kjell", "Jörgen, Örjan", "André, Andrea",
+      "Eleonora, Ellinor", "Herman, Hermine", "Joel, Judit", "Folke", "Ragnhild, Ragnvald",
+      "Reinhold, Reine", "Bruno", "Fredrik, Fritz", "Sara", "Margareta, Greta",
+      "Johanna", "Magdalena, Madeleine", "Emma, Emmy", "Kristina, Kerstin", "Jakob",
+      "Jesper, Jasmin", "Marta", "Botvid, Seved", "Olof", "Algot",
+      "Helena, Elin",
+      "Per", "Karin, Kajsa", "Tage", "Arne, Arnold", "Ulrik, Alrik",
+      "Alfons, Inez", "Dennis, Denise", "Sylvia, Silvia", "Roland", "Lars",
+      "Susanna", "Klara", "Kaj", "Uno", "Stella, Estelle",
+      "Brynolf", "Verner, Valter", "Ellen, Lena", "Magnus, Måns", "Bernhard, Bernt",
+      "Jon, Jonna", "Henrietta, Henrika", "Signe, Signhild", "Bartolomeus", "Lovisa, Louise",
+      "Östen", "Rolf, Raoul", "Fatima, Leila", "Hans, Hampus", "Albert, Albertina",
+      "Arvid, Vidar",
+      "Sam, Samuel", "Justus, Justina", "Alfhild, Alva", "Gisela", "Adela, Heidi",
+      "Lilian, Lilly", "Kevin, Roy", "Alma, Hulda", "Anita, Annette", "Tord, Turid",
+      "Dagny, Helny", "Åsa, Åslög", "Sture", "Ida", "Sigrid, Siri",
+      "Dag, Daga", "Hildegard, Magnhild", "Orvar", "Fredrika", "Elise, Lisa",
+      "Matteus", "Maurits, Moritz", "Tekla, Tea", "Gerhard, Gert", "Tryggve",
+      "Enar, Einar", "Dagmar, Rigmor", "Lennart, Leonard", "Mikael, Mikaela", "Helge",
+      "Ragnar, Ragna", "Ludvig, Love", "Evald, Osvald", "Frans, Frank", "Bror",
+      "Jenny, Jennifer", "Birgitta, Britta", "Nils", "Ingrid, Inger", "Harry, Harriet",
+      "Erling, Jarl", "Valfrid, Manfred", "Berit, Birgit", "Stellan", "Hedvig, Hillevi",
+      "Finn", "Antonia, Toini", "Lukas", "Tore, Tor", "Sibylla",
+      "Ursula, Yrsla", "Marika, Marita", "Severin, Sören", "Evert, Eilert", "Inga, Ingalill",
+      "Amanda, Rasmus", "Sabina", "Simon, Simone", "Viola", "Elsa, Isabella",
+      "Edit, Edgar",
+      "Allhelgonadagen", "Tobias", "Hubert, Hugo", "Sverker", "Eugen, Eugenia",
+      "Gustav Adolf", "Ingegerd, Ingela", "Vendela", "Teodor, Teodora", "Martin, Martina",
+      "Mårten", "Konrad, Kurt", "Kristian, Krister", "Emil, Emilia", "Leopold",
+      "Vibeke, Viveka", "Naemi, Naima", "Lillemor, Moa", "Elisabet, Lisbet", "Pontus, Marina",
+      "Helga, Olga", "Cecilia, Sissela", "Klemens", "Gudrun, Rune", "Katarina, Katja",
+      "Linus", "Astrid, Asta", "Malte", "Sune", "Anders, Andreas",
+      "Oskar, Ossian", "Beata, Beatrice", "Lydia", "Barbara, Barbro", "Sven",
+      "Nikolaus, Niklas", "Angela, Angelika", "Virginia", "Anna", "Malin, Malena",
+      "Daniel, Daniela", "Alexander, Alexis", "Lucia", "Sten, Sixten", "Gottfrid",
+      "Assar", "Stig", "Abraham", "Isak", "Israel, Moses",
+      "Tomas", "Natanael, Jonatan", "Adam", "Eva", "Juldagen",
+      "Stefan, Staffan", "Johannes, Johan", "Benjamin", "Natalia, Natalie", "Abel, Set",
+      "Sylvester"
+    ];
+
+    let kalenderData = null;
+
+    function getDygnsPeriod(h) {
+      if (h < 6) return "natt";
+      if (h < 10) return "morgon";
+      if (h < 12) return "förmiddag";
+      if (h < 18) return "eftermiddag";
+      return "kväll";
+    }
+
+    function getNamnsdag(m, d) {
+      const dagarFore = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
+      const idx = dagarFore[m - 1] + (d - 1);
+      return NAMNSDAGAR[idx] || "";
+    }
+
+    function getISOWeek(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      return Math.floor(diff / 86400000);
+    }
+
+    function getEasterDayOfYear(ar) {
+      const a = ar % 19;
+      const b = Math.floor(ar / 100);
+      const c = ar % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const manad = Math.floor((h + l - 7 * m + 114) / 31);
+      const dag = ((h + l - 7 * m + 114) % 31) + 1;
+      return getDayOfYear(new Date(ar, manad - 1, dag));
+    }
+
+    function getHelgdag(now) {
+      const ar = now.getFullYear();
+      const manad = now.getMonth() + 1;
+      const dag = now.getDate();
+      const vdag = now.getDay();
+      const yday = getDayOfYear(now);
+
+      if (manad === 1 && dag === 1) return "Nyårsdagen (Röd dag)";
+      if (manad === 1 && dag === 5) return "Trettondagsafton";
+      if (manad === 1 && dag === 6) return "Trettondedag jul (Röd dag)";
+      if (manad === 4 && dag === 30) return "Valborgsmässoafton";
+      if (manad === 5 && dag === 1) return "Första maj (Röd dag)";
+      if (manad === 6 && dag === 6) return "Sveriges nationaldag (Röd dag)";
+      if (manad === 12 && dag === 24) return "Julafton";
+      if (manad === 12 && dag === 25) return "Juldagen (Röd dag)";
+      if (manad === 12 && dag === 26) return "Annandag jul (Röd dag)";
+      if (manad === 12 && dag === 31) return "Nyårsafton";
+
+      if (manad === 1 && dag === 13) return "Tjugondag Knut";
+      if (manad === 2 && dag === 14) return "Alla hjärtans dag";
+      if (manad === 3 && dag === 25) return "Våffeldagen";
+      if (manad === 10 && dag === 4) return "Kanelbullens dag";
+      if (manad === 11 && dag === 11) return "Mårten Gås";
+      if (manad === 12 && dag === 13) return "Luciadagen";
+
+      const pask = getEasterDayOfYear(ar);
+      if (yday === pask - 47) return "Fettisdagen";
+      if (yday === pask - 3) return "Skärtorsdagen";
+      if (yday === pask - 2) return "Långfredagen (Röd dag)";
+      if (yday === pask - 1) return "Påskafton";
+      if (yday === pask) return "Påskdagen (Röd dag)";
+      if (yday === pask + 1) return "Annandag påsk (Röd dag)";
+      if (yday === pask + 39) return "Kristi himmelsfärdsdag (Röd dag)";
+      if (yday === pask + 48) return "Pingstafton";
+      if (yday === pask + 49) return "Pingstdagen (Röd dag)";
+
+      if (manad === 6 && vdag === 5 && dag >= 19 && dag <= 25) return "Midsommarafton";
+      if (manad === 6 && vdag === 6 && dag >= 20 && dag <= 26) return "Midsommardagen (Röd dag)";
+      if (vdag === 6 && ((manad === 10 && dag === 31) || (manad === 11 && dag >= 1 && dag <= 6))) {
+        return "Alla helgons dag (Röd dag)";
+      }
+      return "";
+    }
+
+    function getWeatherSvg(ikon) {
+      const molnPath = `<path d="M10 25h17a6 6 0 0 0 1-11.9A8 8 0 0 0 12.5 11 6.5 6.5 0 0 0 10 25z" fill="#f9f9f7" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>`;
+      if (ikon === "sol") {
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="7" fill="#111"/>
+          <g stroke="#111" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/>
+            <line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/>
+            <line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/>
+            <line x1="28.6" y1="7.4" x2="25.8" y2="10.2"/><line x1="10.2" y1="25.8" x2="7.4" y2="28.6"/>
+          </g>
+        </svg>`;
+      }
+      if (ikon === "halvklart") {
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="12" cy="12" r="5.5" fill="#111"/>
+          <g transform="translate(2, 2)">${molnPath}</g>
+        </svg>`;
+      }
+      if (ikon === "regn") {
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <g transform="translate(0, -3)">${molnPath}</g>
+          <g stroke="#111" stroke-width="2.2" stroke-linecap="round">
+            <line x1="13" y1="25" x2="10" y2="31"/>
+            <line x1="19" y1="25" x2="16" y2="31"/>
+            <line x1="25" y1="25" x2="22" y2="31"/>
+          </g>
+        </svg>`;
+      }
+      if (ikon === "sno") {
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <g transform="translate(0, -3)">${molnPath}</g>
+          <circle cx="12" cy="28" r="2" fill="#111"/>
+          <circle cx="19" cy="30" r="2" fill="#111"/>
+          <circle cx="25" cy="27" r="2" fill="#111"/>
+        </svg>`;
+      }
+      if (ikon === "aska") {
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <g transform="translate(0, -3)">${molnPath}</g>
+          <polyline points="19,22 15,28 20,28 16,34" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      return `<svg width="36" height="36" viewBox="0 0 36 36">${molnPath}</svg>`;
+    }
+
+    function updateClockAndDate() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clock").textContent = `${hh}:${mm}`;
+
+      const ar = now.getFullYear();
+      const manad = now.getMonth() + 1;
+      const dag = now.getDate();
+
+      document.getElementById("weekday").textContent = VECKODAGAR[now.getDay()];
+      document.getElementById("weekNum").textContent = `Vecka ${getISOWeek(now)}`;
+      document.getElementById("dayPeriod").textContent = getDygnsPeriod(now.getHours());
+      document.getElementById("dateFull").textContent = `${dag} ${MANADER[manad - 1]} ${ar}`;
+
+      const helg = getHelgdag(now);
+      const helgEl = document.getElementById("holiday");
+      if (helg) {
+        helgEl.textContent = helg;
+        helgEl.style.display = "block";
+      } else {
+        helgEl.style.display = "none";
+      }
+
+      document.getElementById("nameday").textContent = `Namnsdag: ${getNamnsdag(manad, dag)}`;
+
+      // Födelsedagar från kalender.json
+      const bdayEl = document.getElementById("birthday");
+      if (kalenderData && Array.isArray(kalenderData.fodelsedagar)) {
+        const matches = [];
+        for (const f of kalenderData.fodelsedagar) {
+          if (!f.fodd || f.fodd.length < 10) continue;
+          const fAr = parseInt(f.fodd.slice(0, 4), 10);
+          const fMan = parseInt(f.fodd.slice(5, 7), 10);
+          const fDag = parseInt(f.fodd.slice(8, 10), 10);
+          if (fMan === manad && fDag === dag) {
+            matches.push(`Idag fyller ${f.namn} ${ar - fAr} år`);
+          }
+        }
+        if (matches.length > 0) {
+          bdayEl.textContent = matches.join(", ");
+          bdayEl.style.display = "block";
+        } else {
+          bdayEl.style.display = "none";
+        }
+      }
+    }
+
+    function renderData(data) {
+      kalenderData = data;
+      updateClockAndDate();
+
+      // Utetemp
+      const uteEl = document.getElementById("uteTemp");
+      if (data.utetemp !== null && data.utetemp !== undefined) {
+        const uStr = Number(data.utetemp).toFixed(1).replace(".", ",");
+        uteEl.textContent = `Ute ${uStr}°C`;
+      } else {
+        uteEl.textContent = "";
+      }
+
+      // Väder
+      const wGrid = document.getElementById("weatherGrid");
+      wGrid.innerHTML = "";
+      if (Array.isArray(data.vader) && data.vader.length > 0) {
+        for (const v of data.vader.slice(0, 4)) {
+          const rainTxt = v.nederbord > 0.05
+            ? `${Number(v.nederbord).toFixed(1).replace(".", ",")}mm`
+            : "";
+          const slot = document.createElement("div");
+          slot.className = "weather-slot";
+          slot.innerHTML = `
+            <div class="w-time">${v.tid || ""}</div>
+            <div class="w-icon">${getWeatherSvg(v.ikon)}</div>
+            <div class="w-temp">${v.temp}°</div>
+            <div class="w-rain">${rainTxt}</div>
+          `;
+          wGrid.appendChild(slot);
+        }
+      } else {
+        wGrid.innerHTML = `<div style="grid-column: span 4; font-size: 18px; padding-top: 12px;">Ingen väderprognos tillgänglig.</div>`;
+      }
+
+      // Nyheter
+      const nList = document.getElementById("newsList");
+      nList.innerHTML = "";
+      if (Array.isArray(data.nyheter) && data.nyheter.length > 0) {
+        for (const n of data.nyheter.slice(0, 4)) {
+          const item = document.createElement("div");
+          item.className = "news-item";
+          item.textContent = n.tid ? `${n.tid} – ${n.rubrik}` : n.rubrik;
+          nList.appendChild(item);
+        }
+      } else {
+        nList.innerHTML = `<div class="news-item">Inga nyheter att visa.</div>`;
+      }
+
+      document.getElementById("lastUpdated").textContent =
+        `Data uppdaterad: ${data.uppdaterad || "okänd tid"}`;
+      document.getElementById("statusNote").textContent = "";
+    }
+
+    async function hamtaData() {
+      try {
+        // Lägger till timestamp för att undvika webbläsarcache vid manuell uppdatering
+        const resp = await fetch(`kalender.json?t=${Date.now()}`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        renderData(data);
+      } catch (err) {
+        document.getElementById("statusNote").textContent = "Obs! Kunde inte hämta kalender.json";
+      }
+    }
+
+    updateClockAndDate();
+    hamtaData();
+    setInterval(updateClockAndDate, 5000);
+    setInterval(hamtaData, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
