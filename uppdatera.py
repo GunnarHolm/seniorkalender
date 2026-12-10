@@ -8,8 +8,9 @@ TZ = ZoneInfo("Europe/Stockholm")
 
 LAT = 59.2648
 LON = 18.4301
+SMHI_HOST = "opendata-download-metfcst.smhi.se"
 SMHI_URL = (
-    "https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1"
+    f"https://{SMHI_HOST}/api/category/snow1g/version/1"
     f"/geotype/point/lon/{LON}/lat/{LAT}/data.json"
 )
 SR_RSS_URL = "https://api.sr.se/api/rss/program/83"
@@ -32,6 +33,7 @@ def smhi_till_ikon(symbol_code: int) -> str:
 
 
 def hamta_vader():
+    print(f"Hämtar SMHI från: {SMHI_URL}")
     req = urllib.request.Request(SMHI_URL, headers={"User-Agent": "Seniorkalender/1.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
@@ -69,6 +71,7 @@ def hamta_vader():
 
 
 def hamta_nyheter(max_antal=4):
+    print(f"Hämtar SR från: {SR_RSS_URL}")
     req = urllib.request.Request(SR_RSS_URL, headers={"User-Agent": "Seniorkalender/1.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         xml_data = resp.read()
@@ -120,6 +123,7 @@ def main():
 
     with open("kalender.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False, indent=2)
+    print("Klart! Sparade kalender.json")
 
 
 if __name__ == "__main__":
