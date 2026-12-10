@@ -1,1 +1,770 @@
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <HTTPClient.h>
+#include <ArduinoJson.h>
+#include <time.h>
+#include <SPI.h>
+#include <GxEPD2_BW.h>
+#include <U8g2_for_Adafruit_GFX.h>
+#include "namnsdagar.h"
+
+// --- INSTÄLLNINGAR ---
+const char* ssid        = "Blolehof";
+const char* password    = "missemau";
+const char* kalenderUrl = "https://gunnarholm.github.io/seniorkalender/kalender.json";
+
+// --- INOMHUSTEMPERATUR FRÅN HOME ASSISTANT ---
+const char* haHost       = "192.168.2.202";
+const int   haPort       = 8123;
+const char* haToken      = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI1MzNlYWVkNzk0NDM0ODIwYWNjNWJmYjI4YWE1ODE0NCIsImlhdCI6MTc5NDkxODgzNCwiZXhwIjoyMTEwMjc4ODM0fQ.gbzmQlWNYIwU-4vyIsmIccvVYi4-p9-prveTHWMV5g8";
+const char* haTempEntity = "sensor.temperature_2";
+
+const char* ntpServer = "pool.ntp.org";
+const char* tzInfo    = "CET-1CEST,M3.5.0,M10.5.0/3";
+
+// --- SKÄRM (Waveshare e-Paper ESP32 Driver Board + 7.5" V2, 800x480) ---
+GxEPD2_BW<GxEPD2_750_T7, GxEPD2_750_T7::HEIGHT> display(
+  GxEPD2_750_T7(/*CS=*/ 15, /*DC=*/ 27, /*RST=*/ 26, /*BUSY=*/ 25)
+);
+U8G2_FOR_ADAFRUIT_GFX u8g2Fonts;
+
+const char* veckodagar[] = {
+  "Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"
+};
+
+const char* manader[] = {
+  "januari", "februari", "mars", "april", "maj", "juni",
+  "juli", "augusti", "september", "oktober", "november", "december"
+};
+
+struct VaderPunkt {
+  String tid;
+  int    temp;
+  String ikon;
+  float  nederbord;
+};
+
+struct Nyhet {
+  String tid;
+  String rubrik;
+};
+
+struct Fodelsedag {
+  String namn;
+  int ar;
+  int manad;
+  int dag;
+};
+
+#define MAX_VADER        4
+#define MAX_NYHETER      4
+#define MAX_FODELSEDAGAR 30
+#define JSON_BUFFERT     16384
+#define HTTP_TIMEOUT_MS  12000
+
+VaderPunkt vader[MAX_VADER];
+int antalVader = 0;
+
+Nyhet nyheter[MAX_NYHETER];
+int antalNyheter = 0;
+
+Fodelsedag fodelsedagar[MAX_FODELSEDAGAR];
+int antalFodelsedagar = 0;
+
+float inneTemp = 0.0;
+bool  harInneTemp = false;
+unsigned long inneTempOkMs = 0;
+unsigned long senasteInneMs = 0;
+const unsigned long INNE_INTERVALL_MS = 5UL * 60UL * 1000UL;
+const unsigned long INNE_MAX_ALDER_MS = 20UL * 60UL * 1000UL;
+
+float utetemp = 0.0;
+bool  harUtetemp = false;
+const unsigned long TEMP_MAX_ALDER_MS = 2UL * 60UL * 60UL * 1000UL;
+
+int senasteMinut = -1;
+int senasteTimme = -1;
+int senasteRengoringsDag = -1;
+
+unsigned long senasteHamtaMs = 0;
+unsigned long senasteLyckadHamtaMs = 0;
+bool harHaftKontakt = false;
+bool senasteHamtaOk = false;
+const unsigned long HAMTA_INTERVALL_MS = 15UL * 60UL * 1000UL;
+
+String senastKandIp = "";
+String aktivIpNotis = "";
+unsigned long ipNotisStartMs = 0;
+const unsigned long IP_NOTIS_VARAKTIGHET_MS = 60UL * 1000UL;
+
+// --- HJÄLPFUNKTIONER ---
+
+String hamtaDygnsPeriod(int timme) {
+  if (timme < 6)  return "natt";
+  if (timme < 10) return "morgon";
+  if (timme < 12) return "förmiddag";
+  if (timme < 18) return "eftermiddag";
+  return "kväll";
+}
+
+String hamtaNamnsdag(int manad, int dag) {
+  const int dagarForeManad[] = {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335};
+  if (manad < 1 || manad > 12 || dag < 1 || dag > 31) return "";
+  int idx = dagarForeManad[manad - 1] + (dag - 1);
+  if (idx < 0 || idx >= 366) return "";
+  const char* ptr = (const char*)pgm_read_ptr(&(SVENSKA_NAMNSDAGAR[idx]));
+  return String(FPSTR(ptr));
+}
+
+int paskDagPaAret(int ar) {
+  int a = ar % 19;
+  int b = ar / 100;
+  int c = ar % 100;
+  int d = b / 4;
+  int e = b % 4;
+  int f = (b + 8) / 25;
+  int g = (b - f + 1) / 3;
+  int h = (19 * a + b - d - g + 15) % 30;
+  int i = c / 4;
+  int k = c % 4;
+  int l = (32 + 2 * e + 2 * i - h - k) % 7;
+  int m = (a + 11 * h + 22 * l) / 451;
+  int manad = (h + l - 7 * m + 114) / 31;
+  int dag   = ((h + l - 7 * m + 114) % 31) + 1;
+
+  struct tm t = {0};
+  t.tm_year = ar - 1900;
+  t.tm_mon  = manad - 1;
+  t.tm_mday = dag;
+  mktime(&t);
+  return t.tm_yday + 1;
+}
+
+String hamtaHelgdag(struct tm* ti) {
+  int ar    = ti->tm_year + 1900;
+  int manad = ti->tm_mon + 1;
+  int dag   = ti->tm_mday;
+  int vdag  = ti->tm_wday;
+  int yday  = ti->tm_yday + 1;
+
+  if (manad == 1  && dag == 1)  return "Nyårsdagen (Röd dag)";
+  if (manad == 1  && dag == 5)  return "Trettondagsafton";
+  if (manad == 1  && dag == 6)  return "Trettondedag jul (Röd dag)";
+  if (manad == 4  && dag == 30) return "Valborgsmässoafton";
+  if (manad == 5  && dag == 1)  return "Första maj (Röd dag)";
+  if (manad == 6  && dag == 6)  return "Sveriges nationaldag (Röd dag)";
+  if (manad == 12 && dag == 24) return "Julafton";
+  if (manad == 12 && dag == 25) return "Juldagen (Röd dag)";
+  if (manad == 12 && dag == 26) return "Annandag jul (Röd dag)";
+  if (manad == 12 && dag == 31) return "Nyårsafton";
+
+  if (manad == 1  && dag == 13) return "Tjugondag Knut";
+  if (manad == 2  && dag == 14) return "Alla hjärtans dag";
+  if (manad == 3  && dag == 25) return "Våffeldagen";
+  if (manad == 10 && dag == 4)  return "Kanelbullens dag";
+  if (manad == 11 && dag == 11) return "Mårten Gås";
+  if (manad == 12 && dag == 13) return "Luciadagen";
+
+  int pask = paskDagPaAret(ar);
+  if (yday == pask - 47) return "Fettisdagen";
+  if (yday == pask - 3)  return "Skärtorsdagen";
+  if (yday == pask - 2)  return "Långfredagen (Röd dag)";
+  if (yday == pask - 1)  return "Påskafton";
+  if (yday == pask)      return "Påskdagen (Röd dag)";
+  if (yday == pask + 1)  return "Annandag påsk (Röd dag)";
+  if (yday == pask + 39) return "Kristi himmelsfärdsdag (Röd dag)";
+  if (yday == pask + 48) return "Pingstafton";
+  if (yday == pask + 49) return "Pingstdagen (Röd dag)";
+
+  if (manad == 6 && vdag == 5 && dag >= 19 && dag <= 25) return "Midsommarafton";
+  if (manad == 6 && vdag == 6 && dag >= 20 && dag <= 26) return "Midsommardagen (Röd dag)";
+  if (vdag == 6 && ((manad == 10 && dag == 31) || (manad == 11 && dag >= 1 && dag <= 6))) {
+    return "Alla helgons dag (Röd dag)";
+  }
+  return "";
+}
+
+String hamtaFodelsedag(struct tm* ti) {
+  int ar    = ti->tm_year + 1900;
+  int manad = ti->tm_mon + 1;
+  int dag   = ti->tm_mday;
+  String resultat = "";
+
+  for (int i = 0; i < antalFodelsedagar; i++) {
+    if (fodelsedagar[i].manad == manad && fodelsedagar[i].dag == dag) {
+      int alder = ar - fodelsedagar[i].ar;
+      if (resultat.length() > 0) resultat += ", ";
+      resultat += "Idag fyller " + fodelsedagar[i].namn + " " + String(alder) + " år";
+    }
+  }
+  return resultat;
+}
+
+int hamtaVeckonummer(struct tm* ti) {
+  char buf[8];
+  strftime(buf, sizeof(buf), "%V", ti);
+  return atoi(buf);
+}
+
+String hamtaStatusBlankare() {
+  if (senasteHamtaOk) return "";
+  if (!harHaftKontakt) {
+    return "Obs! Ingen kontakt med GitHub";
+  }
+  unsigned long sedanMs = millis() - senasteLyckadHamtaMs;
+  unsigned long sedanMin = sedanMs / 60000UL;
+  if (sedanMin < 60) {
+    return "Obs! Uppdaterad för " + String(sedanMin) + " min sedan";
+  }
+  unsigned long sedanTim = sedanMin / 60;
+  if (sedanTim == 1) {
+    return "Obs! Uppdaterad för 1 timme sedan";
+  }
+  if (sedanTim < 24) {
+    return "Obs! Uppdaterad för " + String(sedanTim) + " timmar sedan";
+  }
+  return "Obs! Uppdaterad för mer än 1 dygn sedan";
+}
+
+String klippTillBredd(String s, int maxW) {
+  while (s.length() > 0 && u8g2Fonts.getUTF8Width(s.c_str()) > maxW) {
+    int k = s.length() - 1;
+    while (k > 0 && (((uint8_t)s[k]) & 0xC0) == 0x80) k--;
+    s.remove(k);
+  }
+  return s;
+}
+
+int radbryt(const String& text, int maxW, String rader[], int maxRader) {
+  const int MAX_TOT = 8;
+  String alla[MAX_TOT];
+  int n = 0;
+  String akt = "";
+  int i = 0;
+  int len = text.length();
+
+  while (i < len && n < MAX_TOT) {
+    int j = text.indexOf(' ', i);
+    if (j < 0) j = len;
+    String ord = text.substring(i, j);
+    i = j + 1;
+    if (ord.length() == 0) continue;
+
+    String test = akt.length() ? akt + " " + ord : ord;
+    if (u8g2Fonts.getUTF8Width(test.c_str()) <= maxW) {
+      akt = test;
+      continue;
+    }
+    if (akt.length()) { alla[n++] = akt; akt = ""; }
+
+    while (n < MAX_TOT && u8g2Fonts.getUTF8Width(ord.c_str()) > maxW) {
+      String del = klippTillBredd(ord, maxW);
+      if (del.length() == 0) break;
+      alla[n++] = del;
+      ord = ord.substring(del.length());
+    }
+    akt = ord;
+  }
+  if (akt.length() && n < MAX_TOT) alla[n++] = akt;
+
+  bool avkortad = (n > maxRader) || (i < len);
+  int ut = (n < maxRader) ? n : maxRader;
+  for (int k = 0; k < ut; k++) rader[k] = alla[k];
+
+  if (avkortad && ut > 0) {
+    int punktBredd = u8g2Fonts.getUTF8Width("...");
+    rader[ut - 1] = klippTillBredd(rader[ut - 1], maxW - punktBredd) + "...";
+  }
+  return ut;
+}
+
+// --- VÄDERIKONER (RITADE MED GFX) ---
+
+void ritaMolnForm(int cx, int cy, uint16_t fg, uint16_t bg) {
+  display.fillCircle(cx - 8, cy + 2, 7, fg);
+  display.fillCircle(cx, cy - 3, 9, fg);
+  display.fillCircle(cx + 9, cy + 2, 7, fg);
+  display.fillRect(cx - 8, cy + 2, 18, 8, fg);
+
+  display.fillCircle(cx - 8, cy + 2, 5, bg);
+  display.fillCircle(cx, cy - 3, 7, bg);
+  display.fillCircle(cx + 9, cy + 2, 5, bg);
+  display.fillRect(cx - 8, cy + 2, 18, 6, bg);
+}
+
+void ritaVaderIkon(int cx, int cy, const String& ikon, uint16_t fg, uint16_t bg) {
+  if (ikon == "sol") {
+    display.fillCircle(cx, cy, 8, fg);
+    for (int a = 0; a < 360; a += 45) {
+      float rad = a * 0.0174533;
+      int x1 = cx + cos(rad) * 11;
+      int y1 = cy + sin(rad) * 11;
+      int x2 = cx + cos(rad) * 15;
+      int y2 = cy + sin(rad) * 15;
+      display.drawLine(x1, y1, x2, y2, fg);
+    }
+  } else if (ikon == "halvklart") {
+    display.fillCircle(cx - 7, cy - 6, 6, fg);
+    ritaMolnForm(cx + 2, cy + 2, fg, bg);
+  } else if (ikon == "regn") {
+    ritaMolnForm(cx, cy - 4, fg, bg);
+    display.drawLine(cx - 6, cy + 8, cx - 9, cy + 14, fg);
+    display.drawLine(cx,     cy + 8, cx - 3, cy + 14, fg);
+    display.drawLine(cx + 6, cy + 8, cx + 3, cy + 14, fg);
+  } else if (ikon == "sno") {
+    ritaMolnForm(cx, cy - 4, fg, bg);
+    display.fillCircle(cx - 6, cy + 11, 2, fg);
+    display.fillCircle(cx + 1, cy + 13, 2, fg);
+    display.fillCircle(cx + 7, cy + 10, 2, fg);
+  } else if (ikon == "aska") {
+    ritaMolnForm(cx, cy - 4, fg, bg);
+    display.drawLine(cx + 1, cy + 6, cx - 3, cy + 12, fg);
+    display.drawLine(cx - 3, cy + 12, cx + 2, cy + 12, fg);
+    display.drawLine(cx + 2, cy + 12, cx - 2, cy + 18, fg);
+  } else {
+    ritaMolnForm(cx, cy, fg, bg);
+  }
+}
+
+// --- HÄMTA INOMHUSTEMPERATUR FRÅN HOME ASSISTANT ---
+
+bool hamtaHaVarde(const char* entitet, float &varde) {
+  if (strlen(entitet) == 0) return false;
+
+  HTTPClient http;
+  String url = String("http://") + haHost + ":" + haPort + "/api/states/" + entitet;
+  http.begin(url);
+  http.setTimeout(3000);
+  http.addHeader("Authorization", String("Bearer ") + haToken);
+  int httpCode = http.GET();
+
+  bool ok = false;
+  if (httpCode == 200) {
+    StaticJsonDocument<32> filter;
+    filter["state"] = true;
+    StaticJsonDocument<128> doc;
+    DeserializationError err = deserializeJson(doc, http.getString(), DeserializationOption::Filter(filter));
+    if (!err) {
+      String st = doc["state"] | "";
+      if (st.length() > 0 && (isDigit(st[0]) || st[0] == '-')) {
+        varde = st.toFloat();
+        ok = true;
+      }
+    }
+  }
+  http.end();
+  return ok;
+}
+
+void hamtaInneklimat() {
+  senasteInneMs = millis();
+  if (strlen(haToken) == 0) return;
+  if (WiFi.status() != WL_CONNECTED) return;
+
+  if (hamtaHaVarde(haTempEntity, inneTemp)) {
+    harInneTemp = true;
+    inneTempOkMs = millis();
+  }
+}
+
+// --- HÄMTA VÄDER, NYHETER & FÖDELSEDAGAR FRÅN GITHUB PAGES (HTTPS) ---
+
+void hamtaKalenderData() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.reconnect();
+    unsigned long t0 = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - t0 < 8000) delay(250);
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    senasteHamtaOk = false;
+    return;
+  }
+
+  WiFiClientSecure client;
+  client.setInsecure();
+
+  HTTPClient http;
+  http.begin(client, kalenderUrl);
+  http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
+  http.setTimeout(HTTP_TIMEOUT_MS);
+  http.addHeader("Accept-Encoding", "identity");
+  int httpCode = http.GET();
+
+  if (httpCode == 200) {
+    String payload = http.getString();
+    DynamicJsonDocument doc(JSON_BUFFERT);
+    DeserializationError err = deserializeJson(doc, payload);
+
+    if (!err) {
+      antalVader = 0;
+      JsonArray vArr = doc["vader"];
+      for (JsonObject obj : vArr) {
+        if (antalVader >= MAX_VADER) break;
+        vader[antalVader].tid       = obj["tid"] | "";
+        vader[antalVader].temp      = obj["temp"] | 0;
+        vader[antalVader].ikon      = obj["ikon"] | "moln";
+        vader[antalVader].nederbord = obj["nederbord"] | 0.0f;
+        antalVader++;
+      }
+
+      antalNyheter = 0;
+      JsonArray nArr = doc["nyheter"];
+      for (JsonObject obj : nArr) {
+        if (antalNyheter >= MAX_NYHETER) break;
+        nyheter[antalNyheter].tid    = obj["tid"] | "";
+        nyheter[antalNyheter].rubrik = obj["rubrik"] | "";
+        if (nyheter[antalNyheter].rubrik.length() > 0) {
+          antalNyheter++;
+        }
+      }
+
+      antalFodelsedagar = 0;
+      JsonArray fArr = doc["fodelsedagar"];
+      for (JsonObject obj : fArr) {
+        if (antalFodelsedagar >= MAX_FODELSEDAGAR) break;
+        String namn = obj["namn"] | "";
+        String fodd = obj["fodd"] | "";
+        if (namn.length() > 0 && fodd.length() >= 10) {
+          fodelsedagar[antalFodelsedagar].namn  = namn;
+          fodelsedagar[antalFodelsedagar].ar    = fodd.substring(0, 4).toInt();
+          fodelsedagar[antalFodelsedagar].manad = fodd.substring(5, 7).toInt();
+          fodelsedagar[antalFodelsedagar].dag   = fodd.substring(8, 10).toInt();
+          antalFodelsedagar++;
+        }
+      }
+
+      if (!doc["utetemp"].isNull()) {
+        utetemp = doc["utetemp"].as<float>();
+        harUtetemp = true;
+      } else {
+        harUtetemp = false;
+      }
+
+      senasteHamtaOk = true;
+      harHaftKontakt = true;
+      senasteLyckadHamtaMs = millis();
+    } else {
+      senasteHamtaOk = false;
+    }
+  } else {
+    senasteHamtaOk = false;
+  }
+  http.end();
+}
+
+// --- RITA SKÄRMEN ---
+
+void ritaKlocka(struct tm* ti) {
+  char tidStr[16];
+  snprintf(tidStr, sizeof(tidStr), "%02d:%02d", ti->tm_hour, ti->tm_min);
+  u8g2Fonts.setFont(u8g2_font_logisoso92_tn);
+  u8g2Fonts.setCursor(25, 120);
+  u8g2Fonts.print(tidStr);
+}
+
+void ritaTemperaturer(uint16_t fgColor) {
+  bool visaInneTemp = harInneTemp && (millis() - inneTempOkMs < INNE_MAX_ALDER_MS);
+  bool visaUteTemp  = harUtetemp && (millis() - senasteLyckadHamtaMs < TEMP_MAX_ALDER_MS);
+
+  if (visaInneTemp || visaUteTemp) {
+    display.drawFastHLine(25, 422, 330, fgColor);
+    u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+
+    if (visaInneTemp) {
+      String t = String(inneTemp, 1);
+      t.replace('.', ',');
+      t = "Inne " + t + "°C";
+      u8g2Fonts.setCursor(25, 468);
+      u8g2Fonts.print(t);
+    }
+
+    if (visaUteTemp) {
+      String u = String(utetemp, 1);
+      u.replace('.', ',');
+      u = "Ute " + u + "°C";
+      u8g2Fonts.setCursor(355 - u8g2Fonts.getUTF8Width(u.c_str()), 468);
+      u8g2Fonts.print(u);
+    }
+  }
+}
+
+void ritaInnehall(struct tm* ti, uint16_t bgColor, uint16_t fgColor) {
+  u8g2Fonts.setForegroundColor(fgColor);
+  u8g2Fonts.setBackgroundColor(bgColor);
+
+  char datumStr[40];
+  snprintf(datumStr, sizeof(datumStr), "%d %s %d", ti->tm_mday, manader[ti->tm_mon], ti->tm_year + 1900);
+  char veckaStr[20];
+  snprintf(veckaStr, sizeof(veckaStr), "Vecka %d", hamtaVeckonummer(ti));
+
+  String dygnsPeriod    = hamtaDygnsPeriod(ti->tm_hour);
+  String namnsdag       = hamtaNamnsdag(ti->tm_mon + 1, ti->tm_mday);
+  String helgdag        = hamtaHelgdag(ti);
+  String fodelsedag     = hamtaFodelsedag(ti);
+  String statusBlankare = hamtaStatusBlankare();
+
+  display.fillScreen(bgColor);
+
+  display.drawFastVLine(375, 20, 440, fgColor);
+  display.drawFastVLine(376, 20, 440, fgColor);
+
+  // === VÄNSTER KOLUMN ===
+  ritaKlocka(ti);
+
+  if (aktivIpNotis.length() > 0) {
+    u8g2Fonts.setFont(u8g2_font_helvB14_tf);
+    u8g2Fonts.setCursor(25, 152);
+    u8g2Fonts.print(aktivIpNotis);
+  } else if (statusBlankare.length() > 0) {
+    u8g2Fonts.setFont(u8g2_font_helvR14_tf);
+    u8g2Fonts.setCursor(25, 152);
+    u8g2Fonts.print(statusBlankare);
+  }
+
+  u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+  u8g2Fonts.setCursor(25, 198);
+  u8g2Fonts.print(veckodagar[ti->tm_wday]);
+
+  u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+  u8g2Fonts.setCursor(235, 198);
+  u8g2Fonts.print(veckaStr);
+
+  u8g2Fonts.setFont(u8g2_font_helvR24_tf);
+  u8g2Fonts.setCursor(25, 240);
+  u8g2Fonts.print(dygnsPeriod);
+
+  u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+  u8g2Fonts.setCursor(25, 286);
+  u8g2Fonts.print(datumStr);
+
+  display.drawFastHLine(25, 312, 330, fgColor);
+
+  int yInfo = 340;
+  if (helgdag.length() > 0) {
+    u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+    u8g2Fonts.setCursor(25, yInfo);
+    u8g2Fonts.print(helgdag);
+    yInfo += 26;
+    if (namnsdag.length() > 0) {
+      u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+      u8g2Fonts.setCursor(25, yInfo);
+      u8g2Fonts.print("Namnsdag: " + namnsdag);
+      yInfo += 26;
+    }
+  } else {
+    u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+    u8g2Fonts.setCursor(25, yInfo);
+    u8g2Fonts.print("Namnsdag: " + namnsdag);
+    yInfo += 28;
+  }
+
+  if (fodelsedag.length() > 0) {
+    u8g2Fonts.setFont(u8g2_font_helvB18_tf);
+    String fRader[2];
+    int antalFRader = radbryt(fodelsedag, 330, fRader, 2);
+    for (int r = 0; r < antalFRader; r++) {
+      u8g2Fonts.setCursor(25, yInfo + r * 22);
+      u8g2Fonts.print(fRader[r]);
+    }
+  }
+
+  ritaTemperaturer(fgColor);
+
+  // === HÖGER KOLUMN: ÖVRE DEL - VÄDERPROGNOS INGARÖ ===
+  const int KOLUMN_X = 395;
+  const int KOLUMN_BREDD = 385;
+
+  u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+  u8g2Fonts.setCursor(KOLUMN_X, 55);
+  u8g2Fonts.print("Väder Ingarö");
+  display.drawFastHLine(KOLUMN_X, 72, KOLUMN_BREDD, fgColor);
+
+  if (antalVader > 0) {
+    int slotBredd = KOLUMN_BREDD / 4;
+    for (int i = 0; i < antalVader; i++) {
+      int cx = KOLUMN_X + i * slotBredd + slotBredd / 2;
+
+      u8g2Fonts.setFont(u8g2_font_helvB14_tf);
+      int tidW = u8g2Fonts.getUTF8Width(vader[i].tid.c_str());
+      u8g2Fonts.setCursor(cx - tidW / 2, 100);
+      u8g2Fonts.print(vader[i].tid);
+
+      ritaVaderIkon(cx, 126, vader[i].ikon, fgColor, bgColor);
+
+      String tStr = String(vader[i].temp) + "°";
+      u8g2Fonts.setFont(u8g2_font_helvB18_tf);
+      int tW = u8g2Fonts.getUTF8Width(tStr.c_str());
+      u8g2Fonts.setCursor(cx - tW / 2, 166);
+      u8g2Fonts.print(tStr);
+
+      if (vader[i].nederbord > 0.05) {
+        String nStr = String(vader[i].nederbord, 1);
+        nStr.replace('.', ',');
+        nStr += "mm";
+        u8g2Fonts.setFont(u8g2_font_helvR12_tf);
+        int nW = u8g2Fonts.getUTF8Width(nStr.c_str());
+        u8g2Fonts.setCursor(cx - nW / 2, 186);
+        u8g2Fonts.print(nStr);
+      }
+    }
+  } else {
+    u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+    u8g2Fonts.setCursor(KOLUMN_X, 120);
+    u8g2Fonts.print("Ingen väderprognos tillgänglig.");
+  }
+
+  // === HÖGER KOLUMN: NEDRE DEL - NYHETER FRÅN SR EKOT ===
+  u8g2Fonts.setFont(u8g2_font_helvB24_tf);
+  u8g2Fonts.setCursor(KOLUMN_X, 232);
+  u8g2Fonts.print("Nyheter (SR Ekot)");
+  display.drawFastHLine(KOLUMN_X, 248, KOLUMN_BREDD, fgColor);
+
+  int yNyhet = 280;
+  const int RADHOJD = 22;
+  const int MAX_RADER = 2;
+  const int NEDRE_GRANS = 472;
+
+  if (antalNyheter > 0) {
+    for (int i = 0; i < antalNyheter; i++) {
+      String fullText = nyheter[i].tid.length() > 0
+        ? (nyheter[i].tid + " – " + nyheter[i].rubrik)
+        : nyheter[i].rubrik;
+
+      u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+      String rader[MAX_RADER];
+      int antalRader = radbryt(fullText, KOLUMN_BREDD, rader, MAX_RADER);
+      if (antalRader == 0) continue;
+
+      int sistaBaslinje = yNyhet + (antalRader - 1) * RADHOJD;
+      if (sistaBaslinje > NEDRE_GRANS) break;
+
+      for (int r = 0; r < antalRader; r++) {
+        u8g2Fonts.setCursor(KOLUMN_X, yNyhet + r * RADHOJD);
+        u8g2Fonts.print(rader[r]);
+      }
+
+      yNyhet = sistaBaslinje + 32;
+    }
+  } else {
+    u8g2Fonts.setFont(u8g2_font_helvR18_tf);
+    u8g2Fonts.setCursor(KOLUMN_X, 285);
+    u8g2Fonts.print("Inga nyheter att visa.");
+  }
+}
+
+void ritaDelvisSkarm(struct tm* ti) {
+  display.setPartialWindow(24, 20, 328, 108);
+  display.firstPage();
+  do {
+    ritaInnehall(ti, GxEPD_WHITE, GxEPD_BLACK);
+  } while (display.nextPage());
+
+  display.setPartialWindow(24, 420, 336, 56);
+  display.firstPage();
+  do {
+    ritaInnehall(ti, GxEPD_WHITE, GxEPD_BLACK);
+  } while (display.nextPage());
+
+  display.powerOff();
+}
+
+void ritaFullSkarm(struct tm* ti, bool inverterad = false) {
+  display.setFullWindow();
+  uint16_t bgColor = inverterad ? GxEPD_BLACK : GxEPD_WHITE;
+  uint16_t fgColor = inverterad ? GxEPD_WHITE : GxEPD_BLACK;
+
+  display.firstPage();
+  do {
+    ritaInnehall(ti, bgColor, fgColor);
+  } while (display.nextPage());
+
+  display.powerOff();
+}
+
+// --- SETUP & LOOP ---
+
+void setup() {
+  SPI.begin(13, 12, 14, 15);
+  display.init(0, true, 2, false);
+  display.setRotation(0);
+
+  u8g2Fonts.begin(display);
+  u8g2Fonts.setFontMode(1);
+  u8g2Fonts.setFontDirection(0);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+  }
+
+  senastKandIp = WiFi.localIP().toString();
+
+  configTzTime(tzInfo, ntpServer);
+  struct tm ti;
+  while (!getLocalTime(&ti)) {
+    delay(500);
+  }
+
+  hamtaKalenderData();
+  senasteHamtaMs = millis();
+  hamtaInneklimat();
+
+  getLocalTime(&ti);
+  senasteMinut = ti.tm_min;
+  senasteTimme = ti.tm_hour;
+  ritaFullSkarm(&ti, false);
+}
+
+void loop() {
+  struct tm ti;
+  if (getLocalTime(&ti)) {
+    bool nyData = false;
+    bool ipAndrad = false;
+
+    if (WiFi.status() == WL_CONNECTED) {
+      String aktuellIp = WiFi.localIP().toString();
+      if (aktuellIp != "0.0.0.0" && aktuellIp != senastKandIp) {
+        senastKandIp = aktuellIp;
+        aktivIpNotis = "Ny IP: " + senastKandIp;
+        ipNotisStartMs = millis();
+        ipAndrad = true;
+      }
+    }
+
+    if (aktivIpNotis.length() > 0 && (millis() - ipNotisStartMs >= IP_NOTIS_VARAKTIGHET_MS)) {
+      aktivIpNotis = "";
+      ipAndrad = true;
+    }
+
+    if (millis() - senasteHamtaMs >= HAMTA_INTERVALL_MS) {
+      senasteHamtaMs = millis();
+      hamtaKalenderData();
+      nyData = true;
+    }
+
+    if (millis() - senasteInneMs >= INNE_INTERVALL_MS) {
+      hamtaInneklimat();
+    }
+
+    if (ti.tm_hour == 3 && ti.tm_min == 0 && ti.tm_mday != senasteRengoringsDag) {
+      senasteRengoringsDag = ti.tm_mday;
+      ritaFullSkarm(&ti, true);
+      delay(3000);
+      senasteMinut = ti.tm_min;
+      senasteTimme = ti.tm_hour;
+      ritaFullSkarm(&ti, false);
+      return;
+    }
+
+    if (nyData || ipAndrad || ti.tm_hour != senasteTimme) {
+      senasteMinut = ti.tm_min;
+      senasteTimme = ti.tm_hour;
+      ritaFullSkarm(&ti, false);
+    } else if (ti.tm_min != senasteMinut) {
+      senasteMinut = ti.tm_min;
+      ritaDelvisSkarm(&ti);
+    }
+  }
+  delay(1000);
+}
 
