@@ -3,5 +3,10 @@
   { "namn": "Gunnar", "fodd": "1960-08-10" },
   { "namn": "Karin", "fodd": "1952-10-30" },
   { "namn": "Erika", "fodd": "1977-09-30" },
-  { "namn": "Johan", "fodd": "1979-05-09" }
+  { "namn": "Johan", "fodd": "1979-05-09" },
+  { "namn": "Elvira", "fodd": "2004-04-25" },
+  { "namn": "Valter", "fodd": "2010-03-27" },
+  { "namn": "Greta", "fodd": "2012-04-05" },
+  { "namn": "Knut", "fodd": "2014-01-28" },
+  { "namn": "Vidar", "fodd": "2016-08-03" }
 ]
