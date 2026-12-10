@@ -1,6 +1,7 @@
 {
-  "uppdaterad": "2026-12-10 20:29",
-  "utetemp": -1.4,
+  "uppdaterad": "2026-12-10 22:03",
+  "utetemp": 0.3,
+  "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
       "namn": "Björn",
@@ -25,46 +26,46 @@
   ],
   "vader": [
     {
-      "tid": "23:00",
-      "temp": 0,
-      "ikon": "sno",
-      "nederbord": 0.7
-    },
-    {
-      "tid": "05:00",
-      "temp": 0,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "11:00",
-      "temp": 0,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "17:00",
-      "temp": 0,
+      "tid": "01:00",
+      "temp": 1,
       "ikon": "regn",
       "nederbord": 0.2
+    },
+    {
+      "tid": "07:00",
+      "temp": 0,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "13:00",
+      "temp": 0,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "19:00",
+      "temp": 0,
+      "ikon": "regn",
+      "nederbord": 0.6
     }
   ],
   "nyheter": [
     {
-      "tid": "18:57",
-      "rubrik": "AFD börjar avveckla public service"
+      "tid": "21:52",
+      "rubrik": "Presentkort fungerar inte: ”Totalt hackat”"
     },
     {
-      "tid": "18:04",
-      "rubrik": "Dödstalet stiger efter ukrainsk attack mot rysk hamnstad"
+      "tid": "21:45",
+      "rubrik": "Gadi Eisenkot blir ny premiärminister i Israel"
     },
     {
-      "tid": "17:46",
-      "rubrik": "Fredspristagaren kritiserar USA:s sanktioner mot ICC"
+      "tid": "21:12",
+      "rubrik": "Ursula von der Leyen kandiderar inte igen"
     },
     {
-      "tid": "16:54",
-      "rubrik": "Hundratals har fått skjuta upp elfakturan"
+      "tid": "21:31",
+      "rubrik": "Prisbelönte journalisten Bengt Therner är död"
     }
   ]
 }
