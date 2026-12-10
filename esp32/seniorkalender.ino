@@ -1,3 +1,64 @@
+/*
+ * ======================================================================================
+ * PROJEKT:      Seniorkalender & Informationstavla (ESP32 + 7.5" Waveshare e-Paper)
+ * PLATS:        Ingarö, Sverige
+ * ======================================================================================
+ *
+ * VAD PROGRAMMET GÖR:
+ * 1. Tid & Kalender (Vänster kolumn):
+ *    - Synkroniserar klocka och datum automatiskt via NTP med svensk tidszon (CET/CEST).
+ *    - Visar aktuell tid, veckodag, veckonummer, dygnsperiod (natt/morgon/eftermiddag/kväll)
+ *      samt fullständigt datum.
+ *    - Räknar ut och visar svenska fasta och rörliga helgdagar (inkl. påsk, midsommar,
+ *      alla helgons dag och temadagar) samt dagens namnsdag från PROGMEM.
+ *    - Visar födelsedagar inklusive automatisk uträkning av hur många år personen fyller.
+ *    - Visar inomhustemperatur och utomhustemperatur längst ner.
+ *
+ * 2. Väder & Nyheter (Höger kolumn):
+ *    - Visar en 4-stegs väderprognos för Ingarö (+3h, +9h, +15h, +21h) med klockslag,
+ *      ritade väderikoner (sol, halvklart, moln, regn, snö, åska), temperatur och nederbörd.
+ *    - Visar de 4 senaste nyhetsrubrikerna med publiceringstid och automatisk radbrytning.
+ *
+ * 3. Skärmuppdatering & Drift:
+ *    - Partiell skärmuppdatering varje minut (uppdaterar endast klocka och temperaturer).
+ *    - Fullständig skärmuppdatering var 15:e minut, vid timslag eller vid ny IP-adress.
+ *    - Nattlig inverterad skärmrengöring (svart/vit) kl. 03:00 för att motverka inbränning.
+ *    - Visar statusblänkare om kontakt med servern tappas, samt 1-minuts notis vid ny DHCP-IP.
+ *
+ * EXTERNA URL:ER & API:ER SOM ANVÄNDS:
+ * - NTP-tidsserver:
+ *   pool.ntp.org
+ *
+ * - Kalender-, väder-, nyhets- och födelsedagsdata (GitHub Pages via HTTPS):
+ *   https://github.io
+ *   (Genereras var 30:e minut via GitHub Actions från:
+ *    * Väder & utetemp: https://open-meteo.com [Ingarö: 59.2648, 18.4301]
+ *    * Nyheter:         https://sr.se [SR Ekot, med
+ *                       reservkällor https://sr.se samt
+ *                       https://svt.se])
+ *
+ * - Inomhustemperatur (Lokalt Home Assistant REST-API via HTTP):
+ *   http://192.168.2
+ *
+ * EXTERNA FILER & BIBLIOTEK SOM ANVÄNDS:
+ * - Lokala projektfiler (i samma mapp som .ino-filen):
+ *   * namnsdagar.h        - Svenska namnsdagar lagrade i flashminnet (PROGMEM).
+ *
+ * - Filer på GitHub (repository: gunnarholm/seniorkalender):
+ *   * fodelsedagar.json   - Manuell lista med namn och födelsedatum (YYYY-MM-DD).
+ *   * uppdatera.py        - Python-skript som hämtar väder & nyheter och bygger JSON.
+ *   * .github/workflows/uppdatera.yml - GitHub Actions-schema som kör skriptet.
+ *   * kalender.json       - Automatgenererad datafil som ESP32:n läser in.
+ *
+ * - Arduino-bibliotek:
+ *   * WiFi.h / WiFiClientSecure.h / HTTPClient.h (ESP32 Core)
+ *   * ArduinoJson.h       - Parsning av JSON från GitHub och Home Assistant
+ *   * time.h / SPI.h      - Tidshantering och SPI-kommunikation till skärmen
+ *   * GxEPD2_BW.h         - Drivrutin för Waveshare 7.5" V2 e-Paper (800x480)
+ *   * U8g2_for_Adafruit_GFX.h - UTF-8-typsnitt med stöd för å, ä, ö och gradtecken
+ * ======================================================================================
+ */
+
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
