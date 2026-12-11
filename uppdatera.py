@@ -22,12 +22,11 @@ METEO_URL = (
     "&timezone=Europe%2FStockholm&forecast_days=2"
 )
 
-# Ekot direkt-API (program 83) + SR generella nyhets-API + RSS-fallbacks
+SR_ALL_JSON_URL = "https://api.sr.se/api/v2/news?format=json&size=20"
 SR_EKOT_JSON_URL = "https://api.sr.se/api/v2/news?programid=83&format=json&size=15"
-SR_ALL_JSON_URL = "https://api.sr.se/api/v2/news?format=json&size=15"
 NYHETS_RSS_KALLOR = [
-    "https://api.sr.se/api/rss/program/83",
     "https://www.svt.se/nyheter/rss.xml",
+    "https://api.sr.se/api/rss/program/83",
 ]
 
 
@@ -68,18 +67,18 @@ def hamta_utetemp_tnu():
     try:
         varde, namn = las_tnu_station(TNU_PRIMARY_URL)
         if varde is not None:
-            print(f"Utetemp fran temperatur.nu ({namn}): {varde} C")
+            print(f"Utetemp från temperatur.nu ({namn}): {varde} °C")
             return varde, namn
     except Exception as e:
-        print(f"Kunde inte na Ingarostrand pa temperatur.nu: {e}")
+        print(f"Kunde inte nå Ingaröstrand på temperatur.nu: {e}")
 
     try:
         varde, namn = las_tnu_station(TNU_NEARBY_URL)
         if varde is not None:
-            print(f"Utetemp fallback fran temperatur.nu ({namn}): {varde} C")
+            print(f"Utetemp fallback från temperatur.nu ({namn}): {varde} °C")
             return varde, namn
     except Exception as e:
-        print(f"Kunde inte na narliggande temperatur.nu-stationer: {e}")
+        print(f"Kunde inte nå närliggande temperatur.nu-stationer: {e}")
 
     return None, None
 
@@ -153,16 +152,17 @@ def hamta_nyheter_sr_json(url: str, max_antal: int) -> list:
         data = json.loads(resp.read().decode("utf-8"))
 
     poster = []
+    sedda_titlar = set()
     for item in data.get("articles", []):
         titel = (item.get("title") or "").strip()
-        if not titel:
+        if not titel or titel in sedda_titlar:
             continue
+        sedda_titlar.add(titel)
 
         pub = str(item.get("publisheddateutc") or item.get("updateddateutc") or "")
         dt = parsa_sr_datum(pub)
         poster.append((dt, titel))
 
-    # Sortera alltid nyast forst ifall API:et returnerar blandad ordning
     poster.sort(key=lambda x: x[0] if x[0] is not None else datetime.min.replace(tzinfo=TZ), reverse=True)
 
     nyheter = []
@@ -216,14 +216,14 @@ def parsa_rss(xml_data: bytes, max_antal: int) -> list:
 
 
 def hamta_nyheter(max_antal=4):
-    for url in (SR_EKOT_JSON_URL, SR_ALL_JSON_URL):
+    for url in (SR_ALL_JSON_URL, SR_EKOT_JSON_URL):
         try:
             nyheter = hamta_nyheter_sr_json(url, max_antal)
             if nyheter:
-                print(f"Hamtade {len(nyheter)} nyheter fran {url} (senaste: {nyheter[0]['tid']})")
+                print(f"Hämtade {len(nyheter)} nyheter från {url} (senaste: {nyheter[0]['tid']})")
                 return nyheter
         except Exception as e:
-            print(f"SR JSON API misslyckades for {url}: {e}")
+            print(f"SR JSON API misslyckades för {url}: {e}")
 
     for url in NYHETS_RSS_KALLOR:
         try:
@@ -241,10 +241,10 @@ def hamta_nyheter(max_antal=4):
                 xml_data = resp.read()
             nyheter = parsa_rss(xml_data, max_antal)
             if nyheter:
-                print(f"Hamtade {len(nyheter)} nyheter fran {url} (senaste: {nyheter[0]['tid']})")
+                print(f"Hämtade {len(nyheter)} nyheter från {url} (senaste: {nyheter[0]['tid']})")
                 return nyheter
         except Exception as e:
-            print(f"Kunde inte hamta fran {url}: {e}")
+            print(f"Kunde inte hämta från {url}: {e}")
 
     return []
 
@@ -276,7 +276,7 @@ def main():
 
     with open("kalender.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False, indent=2)
-    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} C fran {temp_kalla}, {len(nyheter)} nyheter)")
+    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} °C från {temp_kalla}, {len(nyheter)} nyheter)")
 
 
 if __name__ == "__main__":
