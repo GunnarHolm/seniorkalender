@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-10 22:39",
-  "utetemp": 0.5,
+  "uppdaterad": "2026-12-11 10:23",
+  "utetemp": 0.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "02:00",
+      "tid": "13:00",
       "temp": 0,
-      "ikon": "regn",
+      "ikon": "sno",
       "nederbord": 0.1
     },
     {
-      "tid": "08:00",
+      "tid": "19:00",
       "temp": 0,
+      "ikon": "sno",
+      "nederbord": 0.1
+    },
+    {
+      "tid": "01:00",
+      "temp": -1,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "14:00",
-      "temp": 0,
+      "tid": "07:00",
+      "temp": -1,
       "ikon": "moln",
       "nederbord": 0.0
-    },
-    {
-      "tid": "20:00",
-      "temp": 0,
-      "ikon": "regn",
-      "nederbord": 0.9
     }
   ],
   "nyheter": [
     {
-      "tid": "22:18",
+      "tid": "08:48",
       "rubrik": "Nobelpristagaren om festen: Helt fantastisk"
     },
     {
-      "tid": "22:06",
-      "rubrik": "Gadi Eisenkot blir ny premiärminister i Israel"
+      "tid": "08:21",
+      "rubrik": "Brand i multiarena i norska Trondheim"
     },
     {
-      "tid": "21:56",
-      "rubrik": "Expert: Så kan regeringsskiftet påverka kriget i Gaza"
+      "tid": "08:13",
+      "rubrik": "Inflationen stiger till 1,9 procent"
     },
     {
-      "tid": "21:52",
-      "rubrik": "Presentkort fungerar inte – mitt i julhandeln: ”Totalt hackat”"
+      "tid": "08:04",
+      "rubrik": "Vill skicka soldater – efter mordet i New Yorks tunnelbana"
     }
   ]
 }
