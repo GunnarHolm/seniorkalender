@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-11 12:55",
-  "utetemp": 0.1,
+  "uppdaterad": "2026-12-11 17:45",
+  "utetemp": 0.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "16:00",
+      "tid": "21:00",
       "temp": 0,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "22:00",
-      "temp": 0,
-      "ikon": "halvklart",
+      "tid": "03:00",
+      "temp": -1,
+      "ikon": "sno",
+      "nederbord": 0.6
+    },
+    {
+      "tid": "09:00",
+      "temp": -2,
+      "ikon": "sno",
+      "nederbord": 0.1
+    },
+    {
+      "tid": "15:00",
+      "temp": -1,
+      "ikon": "moln",
       "nederbord": 0.0
-    },
-    {
-      "tid": "04:00",
-      "temp": -1,
-      "ikon": "sno",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "10:00",
-      "temp": -1,
-      "ikon": "sno",
-      "nederbord": 0.1
     }
   ],
   "nyheter": [
     {
-      "tid": "12:29",
-      "rubrik": "Vinterkräksjukevirus låg bakom skolpersonalens massmagsjuka"
+      "tid": "17:36",
+      "rubrik": "Presidentkandidaten Lisnard vill bli Frankrikes liberala motgift"
     },
     {
-      "tid": "12:02",
-      "rubrik": "Fotbollsstjärnan Simon Thern klar för division fem-klubb"
+      "tid": "17:24",
+      "rubrik": "Ovanligt låg produktion av kärnkraft när elpriset når rekordnivåer"
     },
     {
-      "tid": "11:34",
-      "rubrik": "Nu erbjuds barn i Västerbotten vaccin mot vattkoppor"
+      "tid": "17:18",
+      "rubrik": "Eisenkots första drag – markerar mot våldsamma bosättare"
     },
     {
-      "tid": "11:06",
-      "rubrik": "Drogförsäljaren ansvarig för 14-åriga Mollys död – döms i hovrätten"
+      "tid": "16:40",
+      "rubrik": "Zelenskyjs förra pressekreterare anklagas för högförräderi"
     }
   ]
 }
