@@ -17,28 +17,28 @@
  * 2. Väder & Nyheter (Höger kolumn):
  *    - Visar en 4-stegs väderprognos för Ingarö (+3h, +9h, +15h, +21h) med klockslag,
  *      ritade väderikoner (sol, halvklart, moln, regn, snö, åska), temperatur och nederbörd.
- *    - Visar de 4 senaste nyhetsrubrikerna med publiceringstid och automatisk radbrytning.
+ *    - Visar de 4 senaste nyhetsrubrikerna i realtid direkt från Sveriges Radio (Ekot)
+ *      med lokal publiceringstid och automatisk radbrytning.
  *
  * 3. Skärmuppdatering & Drift:
  *    - Partiell skärmuppdatering varje minut (uppdaterar endast klocka och temperaturer).
  *    - Fullständig skärmuppdatering var 15:e minut, vid timslag eller vid ny IP-adress.
  *    - Nattlig inverterad skärmrengöring (svart/vit) kl. 03:00 för att motverka inbränning.
- *    - Visar statusblänkare om kontakt med servern tappas, samt 1-minuts notis vid ny DHCP-IP.
+ *    - Inbyggd lokal webbserver (http://<ESP32-IP>/) med status, omedelbar uppdatering,
+ *      omstartsknapp samt trådlös firmware-uppdatering (OTA) via /update.
  *
  * EXTERNA URL:ER & API:ER SOM ANVÄNDS:
  * - NTP-tidsserver:
  *   pool.ntp.org
  *
- * - Kalender-, väder-, nyhets- och födelsedagsdata (GitHub Pages via HTTPS):
- *   https://github.io
- *   (Genereras var 30:e minut via GitHub Actions från:
- *    * Väder & utetemp: https://open-meteo.com [Ingarö: 59.2648, 18.4301]
- *    * Nyheter:         https://sr.se [SR Ekot, med
- *                       reservkällor https://sr.se samt
- *                       https://svt.se])
+ * - Väderprognos, utetemp & födelsedagar (GitHub Pages via HTTPS):
+ *   https://gunnarholm.github.io/seniorkalender/kalender.json
+ *
+ * - Nyheter i realtid (Sveriges Radio öppet JSON-API via HTTPS):
+ *   https://api.sr.se/api/v2/news?format=json&size=15
  *
  * - Inomhustemperatur (Lokalt Home Assistant REST-API via HTTP):
- *   http://192.168.2
+ *   http://192.168.2.202:8123/api/states/sensor.temperature_2
  *
  * EXTERNA FILER & BIBLIOTEK SOM ANVÄNDS:
  * - Lokala projektfiler (i samma mapp som .ino-filen):
@@ -46,13 +46,15 @@
  *
  * - Filer på GitHub (repository: gunnarholm/seniorkalender):
  *   * fodelsedagar.json   - Manuell lista med namn och födelsedatum (YYYY-MM-DD).
- *   * uppdatera.py        - Python-skript som hämtar väder & nyheter och bygger JSON.
+ *   * uppdatera.py        - Python-skript som hämtar väder (Open-Meteo + temperatur.nu)
+ *                           och bygger kalender.json.
  *   * .github/workflows/uppdatera.yml - GitHub Actions-schema som kör skriptet.
  *   * kalender.json       - Automatgenererad datafil som ESP32:n läser in.
+ *   * index.html          - Webbspegel av skärmen på GitHub Pages.
  *
  * - Arduino-bibliotek:
- *   * WiFi.h / WiFiClientSecure.h / HTTPClient.h (ESP32 Core)
- *   * ArduinoJson.h       - Parsning av JSON från GitHub och Home Assistant
+ *   * WiFi.h / WiFiClientSecure.h / HTTPClient.h / WebServer.h / Update.h (ESP32 Core)
+ *   * ArduinoJson.h       - Parsning av JSON från GitHub, SR och Home Assistant
  *   * time.h / SPI.h      - Tidshantering och SPI-kommunikation till skärmen
  *   * GxEPD2_BW.h         - Drivrutin för Waveshare 7.5" V2 e-Paper (800x480)
  *   * U8g2_for_Adafruit_GFX.h - UTF-8-typsnitt med stöd för å, ä, ö och gradtecken
@@ -62,6 +64,8 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
+#include <WebServer.h>
+#include <Update.h>
 #include <ArduinoJson.h>
 #include <time.h>
 #include <SPI.h>
@@ -72,7 +76,9 @@
 // --- INSTÄLLNINGAR ---
 const char* ssid        = "Blolehof";
 const char* password    = "missemau";
+
 const char* kalenderUrl = "https://gunnarholm.github.io/seniorkalender/kalender.json";
+const char* srNewsUrl   = "https://api.sr.se/api/v2/news?format=json&size=15";
 
 // --- INOMHUSTEMPERATUR FRÅN HOME ASSISTANT ---
 const char* haHost       = "192.168.2.202";
@@ -88,6 +94,7 @@ GxEPD2_BW<GxEPD2_750_T7, GxEPD2_750_T7::HEIGHT> display(
   GxEPD2_750_T7(/*CS=*/ 15, /*DC=*/ 27, /*RST=*/ 26, /*BUSY=*/ 25)
 );
 U8G2_FOR_ADAFRUIT_GFX u8g2Fonts;
+WebServer server(80);
 
 const char* veckodagar[] = {
   "Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"
@@ -108,6 +115,7 @@ struct VaderPunkt {
 struct Nyhet {
   String tid;
   String rubrik;
+  int64_t epochMs;
 };
 
 struct Fodelsedag {
@@ -132,6 +140,7 @@ int antalNyheter = 0;
 Fodelsedag fodelsedagar[MAX_FODELSEDAGAR];
 int antalFodelsedagar = 0;
 
+// Inomhustemperatur (hämtas från Home Assistants REST-API)
 float inneTemp = 0.0;
 bool  harInneTemp = false;
 unsigned long inneTempOkMs = 0;
@@ -139,6 +148,7 @@ unsigned long senasteInneMs = 0;
 const unsigned long INNE_INTERVALL_MS = 5UL * 60UL * 1000UL;
 const unsigned long INNE_MAX_ALDER_MS = 20UL * 60UL * 1000UL;
 
+// Utetemperatur (hämtas från GitHub/temperatur.nu)
 float utetemp = 0.0;
 bool  harUtetemp = false;
 const unsigned long TEMP_MAX_ALDER_MS = 2UL * 60UL * 60UL * 1000UL;
@@ -153,6 +163,10 @@ bool harHaftKontakt = false;
 bool senasteHamtaOk = false;
 const unsigned long HAMTA_INTERVALL_MS = 15UL * 60UL * 1000UL;
 
+bool tvingaUppdatering = false;
+bool tvingaOmstart     = false;
+
+// IP-notis i 1 minut vid ny IP-adress från DHCP
 String senastKandIp = "";
 String aktivIpNotis = "";
 unsigned long ipNotisStartMs = 0;
@@ -428,7 +442,101 @@ void hamtaInneklimat() {
   }
 }
 
-// --- HÄMTA VÄDER, NYHETER & FÖDELSEDAGAR FRÅN GITHUB PAGES (HTTPS) ---
+// --- HÄMTA NYHETER I REALTID DIREKT FRÅN SVERIGES RADIO ---
+
+int64_t tolkaSrDatumMs(const String& s) {
+  int start = s.indexOf('(');
+  if (start < 0) return 0;
+  start++;
+  int end = start;
+  while (end < (int)s.length() && isDigit(s[end])) end++;
+  if (end <= start) return 0;
+  return strtoll(s.substring(start, end).c_str(), nullptr, 10);
+}
+
+String epochMsTillLokalTid(int64_t ms) {
+  if (ms <= 0) return "";
+  time_t sek = (time_t)(ms / 1000LL);
+  struct tm ti;
+  localtime_r(&sek, &ti);
+  char buf[8];
+  snprintf(buf, sizeof(buf), "%02d:%02d", ti.tm_hour, ti.tm_min);
+  return String(buf);
+}
+
+void hamtaNyheterSR() {
+  if (WiFi.status() != WL_CONNECTED) return;
+
+  WiFiClientSecure client;
+  client.setInsecure();
+
+  HTTPClient http;
+  String url = String(srNewsUrl) + "&_=" + String(millis());
+  http.begin(client, url);
+  http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
+  http.setTimeout(HTTP_TIMEOUT_MS);
+  http.addHeader("Accept-Encoding", "identity");
+  http.addHeader("Cache-Control", "no-cache");
+
+  int httpCode = http.GET();
+  if (httpCode == 200) {
+    StaticJsonDocument<128> filter;
+    filter["articles"][0]["title"] = true;
+    filter["articles"][0]["publisheddateutc"] = true;
+    filter["articles"][0]["updateddateutc"] = true;
+
+    DynamicJsonDocument doc(8192);
+    DeserializationError err = deserializeJson(doc, http.getStream(), DeserializationOption::Filter(filter));
+    if (!err) {
+      Nyhet tempLista[15];
+      int antalTemp = 0;
+
+      JsonArray arr = doc["articles"];
+      for (JsonObject obj : arr) {
+        if (antalTemp >= 15) break;
+        String titel = obj["title"] | "";
+        titel.trim();
+        if (titel.length() == 0) continue;
+
+        bool dubblett = false;
+        for (int k = 0; k < antalTemp; k++) {
+          if (tempLista[k].rubrik == titel) { dubblett = true; break; }
+        }
+        if (dubblett) continue;
+
+        String pub = obj["publisheddateutc"] | "";
+        if (pub.length() == 0) pub = obj["updateddateutc"] | "";
+        int64_t ms = tolkaSrDatumMs(pub);
+
+        tempLista[antalTemp].rubrik  = titel;
+        tempLista[antalTemp].epochMs = ms;
+        tempLista[antalTemp].tid     = epochMsTillLokalTid(ms);
+        antalTemp++;
+      }
+
+      // Sortera nyaste först
+      for (int i = 0; i < antalTemp - 1; i++) {
+        for (int j = i + 1; j < antalTemp; j++) {
+          if (tempLista[j].epochMs > tempLista[i].epochMs) {
+            Nyhet tmp = tempLista[i];
+            tempLista[i] = tempLista[j];
+            tempLista[j] = tmp;
+          }
+        }
+      }
+
+      if (antalTemp > 0) {
+        antalNyheter = (antalTemp < MAX_NYHETER) ? antalTemp : MAX_NYHETER;
+        for (int i = 0; i < antalNyheter; i++) {
+          nyheter[i] = tempLista[i];
+        }
+      }
+    }
+  }
+  http.end();
+}
+
+// --- HÄMTA VÄDER & FÖDELSEDAGAR FRÅN GITHUB (HTTPS) ---
 
 void hamtaKalenderData() {
   if (WiFi.status() != WL_CONNECTED) {
@@ -445,10 +553,12 @@ void hamtaKalenderData() {
   client.setInsecure();
 
   HTTPClient http;
-  http.begin(client, kalenderUrl);
+  String url = String(kalenderUrl) + "?t=" + String(millis());
+  http.begin(client, url);
   http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
   http.setTimeout(HTTP_TIMEOUT_MS);
   http.addHeader("Accept-Encoding", "identity");
+  http.addHeader("Cache-Control", "no-cache");
   int httpCode = http.GET();
 
   if (httpCode == 200) {
@@ -466,17 +576,6 @@ void hamtaKalenderData() {
         vader[antalVader].ikon      = obj["ikon"] | "moln";
         vader[antalVader].nederbord = obj["nederbord"] | 0.0f;
         antalVader++;
-      }
-
-      antalNyheter = 0;
-      JsonArray nArr = doc["nyheter"];
-      for (JsonObject obj : nArr) {
-        if (antalNyheter >= MAX_NYHETER) break;
-        nyheter[antalNyheter].tid    = obj["tid"] | "";
-        nyheter[antalNyheter].rubrik = obj["rubrik"] | "";
-        if (nyheter[antalNyheter].rubrik.length() > 0) {
-          antalNyheter++;
-        }
       }
 
       antalFodelsedagar = 0;
@@ -566,6 +665,7 @@ void ritaInnehall(struct tm* ti, uint16_t bgColor, uint16_t fgColor) {
 
   display.fillScreen(bgColor);
 
+  // Vertikal avdelare
   display.drawFastVLine(375, 20, 440, fgColor);
   display.drawFastVLine(376, 20, 440, fgColor);
 
@@ -688,8 +788,8 @@ void ritaInnehall(struct tm* ti, uint16_t bgColor, uint16_t fgColor) {
   if (antalNyheter > 0) {
     for (int i = 0; i < antalNyheter; i++) {
       String fullText = nyheter[i].tid.length() > 0
-        ? (nyheter[i].tid + " – " + nyheter[i].rubrik)
-        : nyheter[i].rubrik;
+                        ? (nyheter[i].tid + " – " + nyheter[i].rubrik)
+                        : nyheter[i].rubrik;
 
       u8g2Fonts.setFont(u8g2_font_helvR18_tf);
       String rader[MAX_RADER];
@@ -742,6 +842,70 @@ void ritaFullSkarm(struct tm* ti, bool inverterad = false) {
   display.powerOff();
 }
 
+// --- LOKAL WEBBSERVER & OTA (/update) ---
+
+void konfigureraWebbServer() {
+  server.on("/", HTTP_GET, []() {
+    String html = "<!DOCTYPE html><html lang='sv'><head><meta charset='UTF-8'>"
+                  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<title>Seniorkalender ESP32</title>"
+                  "<style>body{font-family:sans-serif;max-width:480px;margin:30px auto;padding:0 16px;}"
+                  "button,a.btn{display:inline-block;padding:10px 16px;margin:6px 4px;background:#111;color:#fff;"
+                  "text-decoration:none;border:none;border-radius:6px;font-size:15px;cursor:pointer;}</style></head><body>"
+                  "<h2>Seniorkalender ESP32</h2>"
+                  "<p><b>IP:</b> " + WiFi.localIP().toString() + "<br>"
+                  "<b>Inne:</b> " + (harInneTemp ? String(inneTemp, 1) + " &deg;C" : String("-")) + "<br>"
+                  "<b>Ute:</b> " + (harUtetemp ? String(utetemp, 1) + " &deg;C" : String("-")) + "<br>"
+                  "<b>Antal nyheter i minne:</b> " + String(antalNyheter) + "</p>"
+                  "<form action='/refresh' method='POST' style='display:inline'><button>Hämta data &amp; rita om nu</button></form>"
+                  "<form action='/reboot' method='POST' style='display:inline'><button>Starta om ESP32</button></form>"
+                  "<p><a class='btn' href='/update'>OTA Firmware-uppdatering (.bin)</a></p>"
+                  "</body></html>";
+    server.send(200, "text/html", html);
+  });
+
+  server.on("/refresh", HTTP_POST, []() {
+    tvingaUppdatering = true;
+    server.send(200, "text/html", "<meta http-equiv='refresh' content='2;url=/'>Uppdaterar skärmen...");
+  });
+
+  server.on("/reboot", HTTP_POST, []() {
+    tvingaOmstart = true;
+    server.send(200, "text/html", "<meta http-equiv='refresh' content='5;url=/'>Startar om ESP32...");
+  });
+
+  server.on("/update", HTTP_GET, []() {
+    String html = "<!DOCTYPE html><html lang='sv'><head><meta charset='UTF-8'>"
+                  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<title>OTA Uppdatering</title>"
+                  "<style>body{font-family:sans-serif;max-width:480px;margin:30px auto;padding:0 16px;}</style></head><body>"
+                  "<h2>Ladda upp ny firmware (.bin)</h2>"
+                  "<form method='POST' action='/update' enctype='multipart/form-data'>"
+                  "<input type='file' name='update' accept='.bin' required><br><br>"
+                  "<input type='submit' value='Installera firmware'>"
+                  "</form><p><a href='/'>Tillbaka</a></p></body></html>";
+    server.send(200, "text/html", html);
+  });
+
+  server.on("/update", HTTP_POST, []() {
+    bool ok = !Update.hasError();
+    server.send(200, "text/plain", ok ? "Uppdatering klar! Startar om..." : "Uppdatering misslyckades!");
+    delay(500);
+    if (ok) ESP.restart();
+  }, []() {
+    HTTPUpload& upload = server.upload();
+    if (upload.status == UPLOAD_FILE_START) {
+      Update.begin(UPDATE_SIZE_UNKNOWN);
+    } else if (upload.status == UPLOAD_FILE_WRITE) {
+      Update.write(upload.buf, upload.currentSize);
+    } else if (upload.status == UPLOAD_FILE_END) {
+      Update.end(true);
+    }
+  });
+
+  server.begin();
+}
+
 // --- SETUP & LOOP ---
 
 void setup() {
@@ -759,6 +923,7 @@ void setup() {
   }
 
   senastKandIp = WiFi.localIP().toString();
+  konfigureraWebbServer();
 
   configTzTime(tzInfo, ntpServer);
   struct tm ti;
@@ -767,6 +932,7 @@ void setup() {
   }
 
   hamtaKalenderData();
+  hamtaNyheterSR();
   senasteHamtaMs = millis();
   hamtaInneklimat();
 
@@ -777,6 +943,13 @@ void setup() {
 }
 
 void loop() {
+  server.handleClient();
+
+  if (tvingaOmstart) {
+    delay(300);
+    ESP.restart();
+  }
+
   struct tm ti;
   if (getLocalTime(&ti)) {
     bool nyData = false;
@@ -797,13 +970,14 @@ void loop() {
       ipAndrad = true;
     }
 
-    if (millis() - senasteHamtaMs >= HAMTA_INTERVALL_MS) {
+    if (tvingaUppdatering || (millis() - senasteHamtaMs >= HAMTA_INTERVALL_MS)) {
+      tvingaUppdatering = false;
       senasteHamtaMs = millis();
       hamtaKalenderData();
+      hamtaNyheterSR();
+      hamtaInneklimat();
       nyData = true;
-    }
-
-    if (millis() - senasteInneMs >= INNE_INTERVALL_MS) {
+    } else if (millis() - senasteInneMs >= INNE_INTERVALL_MS) {
       hamtaInneklimat();
     }
 
@@ -826,6 +1000,5 @@ void loop() {
       ritaDelvisSkarm(&ti);
     }
   }
-  delay(1000);
+  delay(200);
 }
-
