@@ -2,6 +2,7 @@ import json
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Stockholm")
@@ -22,12 +23,7 @@ METEO_URL = (
     "&timezone=Europe%2FStockholm&forecast_days=2"
 )
 
-SR_ALL_JSON_URL = "https://api.sr.se/api/v2/news?format=json&size=20"
-SR_EKOT_JSON_URL = "https://api.sr.se/api/v2/news?programid=83&format=json&size=15"
-NYHETS_RSS_KALLOR = [
-    "https://www.svt.se/nyheter/rss.xml",
-    "https://api.sr.se/api/rss/program/83",
-]
+SR_NEWS_URL = "https://api.sr.se/api/rss/program/83"
 
 
 def wmo_till_ikon(code: int) -> str:
@@ -111,7 +107,7 @@ def hamta_vader():
                     "tid": dt_lokal.strftime("%H:%M"),
                     "temp": round(float(temperaturer[i])),
                     "ikon": wmo_till_ikon(int(koder[i])),
-                    "nederbord": round(float(nederborder[i]), 1)
+                    "nederbord": round(float(nederborder[i]), 1),
                 })
                 break
 
@@ -121,132 +117,67 @@ def hamta_vader():
     return meteo_temp, prognos
 
 
-def parsa_sr_datum(pub: str):
-    if not pub:
-        return None
-    if "/Date(" in pub:
-        try:
-            ms_str = pub.split("/Date(")[1].split(")")[0].split("+")[0].split("-")[0]
-            return datetime.fromtimestamp(int(ms_str) / 1000.0, tz=TZ)
-        except Exception:
-            return None
+def tolka_datum_till_lokal_tid(datum_str: str) -> str:
+    if not datum_str:
+        return ""
+    datum_str = datum_str.strip()
     try:
-        return datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(TZ)
+        dt = datetime.fromisoformat(datum_str.replace("Z", "+00:00"))
+        return dt.astimezone(TZ).strftime("%H:%M")
+    except ValueError:
+        pass
+    try:
+        dt = parsedate_to_datetime(datum_str)
+        return dt.astimezone(TZ).strftime("%H:%M")
     except Exception:
-        return None
+        return ""
 
 
-def hamta_nyheter_sr_json(url: str, max_antal: int) -> list:
-    cache_bust = int(datetime.now().timestamp())
-    full_url = f"{url}&_={cache_bust}"
-    req = urllib.request.Request(
-        full_url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
-            "Accept": "application/json",
-            "Cache-Control": "no-cache, no-store, must-revalidate",
-            "Pragma": "no-cache"
-        }
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+def hamta_nyheter():
+    try:
+        req = urllib.request.Request(
+            SR_NEWS_URL,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
+                "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            xml_data = resp.read()
 
-    poster = []
-    sedda_titlar = set()
-    for item in data.get("articles", []):
-        titel = (item.get("title") or "").strip()
-        if not titel or titel in sedda_titlar:
-            continue
-        sedda_titlar.add(titel)
+        root = ET.fromstring(xml_data)
+        poster = [el for el in root.iter() if el.tag.split("}")[-1] in ("item", "entry")]
 
-        pub = str(item.get("publisheddateutc") or item.get("updateddateutc") or "")
-        dt = parsa_sr_datum(pub)
-        poster.append((dt, titel))
+        nyheter = []
+        sedda_rubriker = set()
 
-    poster.sort(key=lambda x: x[0] if x[0] is not None else datetime.min.replace(tzinfo=TZ), reverse=True)
+        for post in poster:
+            titel = ""
+            datum_str = ""
+            for barn in post:
+                tag = barn.tag.split("}")[-1]
+                text = (barn.text or "").strip()
+                if tag == "title" and text:
+                    titel = text
+                elif tag in ("pubDate", "published") and text:
+                    datum_str = text
+                elif tag == "updated" and text and not datum_str:
+                    datum_str = text
 
-    nyheter = []
-    for dt, titel in poster[:max_antal]:
-        nyheter.append({
-            "tid": dt.strftime("%H:%M") if dt else "",
-            "rubrik": titel
-        })
-
-    return nyheter
-
-
-def parsa_rss(xml_data: bytes, max_antal: int) -> list:
-    root = ET.fromstring(xml_data)
-    poster = []
-
-    items = [el for el in root.iter() if el.tag.endswith("item") or el.tag.endswith("entry")]
-
-    for item in items:
-        titel = ""
-        pub_date = ""
-        for child in item:
-            if child.tag.endswith("title") and child.text:
-                titel = child.text.strip()
-            elif (child.tag.endswith("pubDate") or child.tag.endswith("updated") or child.tag.endswith("published")) and child.text:
-                pub_date = child.text.strip()
-
-        if not titel:
-            continue
-
-        dt = None
-        if pub_date:
-            for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%Y-%m-%dT%H:%M:%S%z"):
-                try:
-                    dt = datetime.strptime(pub_date, fmt).astimezone(TZ)
+            if titel and titel not in sedda_rubriker:
+                sedda_rubriker.add(titel)
+                nyheter.append({
+                    "tid": tolka_datum_till_lokal_tid(datum_str),
+                    "rubrik": titel,
+                })
+                if len(nyheter) >= 4:
                     break
-                except ValueError:
-                    pass
-        poster.append((dt, titel))
 
-    poster.sort(key=lambda x: x[0] if x[0] is not None else datetime.min.replace(tzinfo=TZ), reverse=True)
-
-    nyheter = []
-    for dt, titel in poster[:max_antal]:
-        nyheter.append({
-            "tid": dt.strftime("%H:%M") if dt else "",
-            "rubrik": titel
-        })
-
-    return nyheter
-
-
-def hamta_nyheter(max_antal=4):
-    for url in (SR_ALL_JSON_URL, SR_EKOT_JSON_URL):
-        try:
-            nyheter = hamta_nyheter_sr_json(url, max_antal)
-            if nyheter:
-                print(f"Hämtade {len(nyheter)} nyheter från {url} (senaste: {nyheter[0]['tid']})")
-                return nyheter
-        except Exception as e:
-            print(f"SR JSON API misslyckades för {url}: {e}")
-
-    for url in NYHETS_RSS_KALLOR:
-        try:
-            cache_bust = int(datetime.now().timestamp())
-            sep = "&" if "?" in url else "?"
-            req = urllib.request.Request(
-                f"{url}{sep}_={cache_bust}",
-                headers={
-                    "User-Agent": "Mozilla/5.0 (compatible; Seniorkalender/1.0)",
-                    "Accept": "application/rss+xml, application/xml, text/xml, */*",
-                    "Cache-Control": "no-cache"
-                }
-            )
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                xml_data = resp.read()
-            nyheter = parsa_rss(xml_data, max_antal)
-            if nyheter:
-                print(f"Hämtade {len(nyheter)} nyheter från {url} (senaste: {nyheter[0]['tid']})")
-                return nyheter
-        except Exception as e:
-            print(f"Kunde inte hämta från {url}: {e}")
-
-    return []
+        print(f"Hämtade {len(nyheter)} nyheter från SR Ekot")
+        return nyheter
+    except Exception as e:
+        print(f"Kunde inte hämta nyheter från SR: {e}")
+        return []
 
 
 def main():
@@ -258,12 +189,11 @@ def main():
 
     meteo_temp, vader = hamta_vader()
     utetemp, temp_kalla = hamta_utetemp_tnu()
+    nyheter = hamta_nyheter()
 
     if utetemp is None:
         utetemp = meteo_temp
         temp_kalla = "Open-Meteo (fallback)"
-
-    nyheter = hamta_nyheter(4)
 
     resultat = {
         "uppdaterad": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
@@ -271,12 +201,12 @@ def main():
         "temp_kalla": temp_kalla,
         "fodelsedagar": fodelsedagar,
         "vader": vader,
-        "nyheter": nyheter
+        "nyheter": nyheter,
     }
 
     with open("kalender.json", "w", encoding="utf-8") as f:
         json.dump(resultat, f, ensure_ascii=False, indent=2)
-    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} °C från {temp_kalla}, {len(nyheter)} nyheter)")
+    print(f"Klart! Sparade kalender.json (utetemp: {utetemp} °C från {temp_kalla})")
 
 
 if __name__ == "__main__":
