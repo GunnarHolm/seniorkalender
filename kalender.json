@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-11 17:45",
-  "utetemp": 0.0,
+  "uppdaterad": "2026-12-12 08:09",
+  "utetemp": -1.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
-      "temp": 0,
+      "tid": "11:00",
+      "temp": -1,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "03:00",
+      "tid": "17:00",
       "temp": -1,
       "ikon": "sno",
-      "nederbord": 0.6
+      "nederbord": 0.3
     },
     {
-      "tid": "09:00",
+      "tid": "23:00",
+      "temp": -1,
+      "ikon": "sno",
+      "nederbord": 0.2
+    },
+    {
+      "tid": "05:00",
       "temp": -2,
       "ikon": "sno",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "15:00",
-      "temp": -1,
-      "ikon": "moln",
-      "nederbord": 0.0
+      "nederbord": 0.3
     }
   ],
   "nyheter": [
     {
-      "tid": "17:36",
-      "rubrik": "Presidentkandidaten Lisnard vill bli Frankrikes liberala motgift"
+      "tid": "07:55",
+      "rubrik": "Många skadade i explosion i Serbien"
     },
     {
-      "tid": "17:24",
-      "rubrik": "Ovanligt låg produktion av kärnkraft när elpriset når rekordnivåer"
+      "tid": "07:51",
+      "rubrik": "Ingen uppgörelse om EU:s utsläppsrätter: ”Måste leda till ambitioner”"
     },
     {
-      "tid": "17:18",
-      "rubrik": "Eisenkots första drag – markerar mot våldsamma bosättare"
+      "tid": "06:00",
+      "rubrik": "Agnes granskar AI-desinformation – plågas av mardrömmar och ångest"
     },
     {
-      "tid": "16:40",
-      "rubrik": "Zelenskyjs förra pressekreterare anklagas för högförräderi"
+      "tid": "06:00",
+      "rubrik": "Unga indier oroliga för att AI tar jobb"
     }
   ]
 }
