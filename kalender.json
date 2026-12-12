@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-12 08:09",
-  "utetemp": -1.2,
+  "uppdaterad": "2026-12-13 00:15",
+  "utetemp": -1.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": -1,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "17:00",
-      "temp": -1,
+      "tid": "03:00",
+      "temp": -2,
       "ikon": "sno",
-      "nederbord": 0.3
+      "nederbord": 0.7
     },
     {
-      "tid": "23:00",
-      "temp": -1,
+      "tid": "09:00",
+      "temp": -2,
       "ikon": "sno",
       "nederbord": 0.2
     },
     {
-      "tid": "05:00",
+      "tid": "15:00",
       "temp": -2,
-      "ikon": "sno",
-      "nederbord": 0.3
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "21:00",
+      "temp": -2,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "07:55",
-      "rubrik": "Många skadade i explosion i Serbien"
+      "tid": "20:27",
+      "rubrik": "Tidigare militärtoppen: Explosionerna bör utredas som möjligt sabotage"
     },
     {
-      "tid": "07:51",
-      "rubrik": "Ingen uppgörelse om EU:s utsläppsrätter: ”Måste leda till ambitioner”"
+      "tid": "18:20",
+      "rubrik": "Israel: Åtta Hamasmedlemmar döda i attackvåg mot Gaza"
     },
     {
-      "tid": "06:00",
-      "rubrik": "Agnes granskar AI-desinformation – plågas av mardrömmar och ångest"
+      "tid": "18:06",
+      "rubrik": "Serbien utlyser tre dagars landssorg"
     },
     {
-      "tid": "06:00",
-      "rubrik": "Unga indier oroliga för att AI tar jobb"
+      "tid": "17:15",
+      "rubrik": "AI-träning i Kenya kritiseras – arbetarnas psykiska hälsa i kläm"
     }
   ]
 }
