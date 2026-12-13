@@ -18,7 +18,7 @@
  *    - Visar en 4-stegs väderprognos för Ingarö (+3h, +9h, +15h, +21h) med klockslag,
  *      ritade väderikoner (sol, halvklart, moln, regn, snö, åska), temperatur och nederbörd.
  *    - Visar de 4 senaste nyhetsrubrikerna i realtid direkt från Sveriges Radio (Ekot)
- *      med lokal publiceringstid och automatisk radbrytning.
+ *      med lokal publiceringstid och automatisk radbrytning (stöder både Atom och RSS).
  *
  * 3. Skärmuppdatering & Drift:
  *    - Partiell skärmuppdatering varje minut (uppdaterar endast klocka och temperaturer).
@@ -34,8 +34,8 @@
  * - Väderprognos, utetemp & födelsedagar (GitHub Pages via HTTPS):
  *   https://gunnarholm.github.io/seniorkalender/kalender.json
  *
- * - Nyheter i realtid (Sveriges Radio öppet JSON-API via HTTPS):
- *   https://api.sr.se/api/v2/news?format=json&size=15
+ * - Nyheter i realtid (Sveriges Radio Ekot flöde via HTTPS):
+ *   https://api.sr.se/api/rss/program/83
  *
  * - Inomhustemperatur (Lokalt Home Assistant REST-API via HTTP):
  *   http://192.168.2.202:8123/api/states/sensor.temperature_2
@@ -54,7 +54,7 @@
  *
  * - Arduino-bibliotek:
  *   * WiFi.h / WiFiClientSecure.h / HTTPClient.h / WebServer.h / Update.h (ESP32 Core)
- *   * ArduinoJson.h       - Parsning av JSON från GitHub, SR och Home Assistant
+ *   * ArduinoJson.h       - Parsning av JSON från GitHub och Home Assistant
  *   * time.h / SPI.h      - Tidshantering och SPI-kommunikation till skärmen
  *   * GxEPD2_BW.h         - Drivrutin för Waveshare 7.5" V2 e-Paper (800x480)
  *   * U8g2_for_Adafruit_GFX.h - UTF-8-typsnitt med stöd för å, ä, ö och gradtecken
@@ -78,7 +78,7 @@ const char* ssid        = "Blolehof";
 const char* password    = "missemau";
 
 const char* kalenderUrl = "https://gunnarholm.github.io/seniorkalender/kalender.json";
-const char* srNewsUrl   = "https://api.sr.se/api/v2/news?format=json&size=15";
+const char* srRssUrl    = "https://api.sr.se/api/rss/program/83";
 
 // --- INOMHUSTEMPERATUR FRÅN HOME ASSISTANT ---
 const char* haHost       = "192.168.2.202";
@@ -115,7 +115,6 @@ struct VaderPunkt {
 struct Nyhet {
   String tid;
   String rubrik;
-  int64_t epochMs;
 };
 
 struct Fodelsedag {
@@ -136,6 +135,7 @@ int antalVader = 0;
 
 Nyhet nyheter[MAX_NYHETER];
 int antalNyheter = 0;
+String senasteNyhetsStatus = "Ej hämtad ännu";
 
 Fodelsedag fodelsedagar[MAX_FODELSEDAGAR];
 int antalFodelsedagar = 0;
@@ -442,96 +442,233 @@ void hamtaInneklimat() {
   }
 }
 
-// --- HÄMTA NYHETER I REALTID DIREKT FRÅN SVERIGES RADIO ---
+// --- HÄMTA NYHETER I REALTID DIREKT FRÅN SVERIGES RADIO (ATOM & RSS) ---
 
-int64_t tolkaSrDatumMs(const String& s) {
-  int start = s.indexOf('(');
-  if (start < 0) return 0;
-  start++;
-  int end = start;
-  while (end < (int)s.length() && isDigit(s[end])) end++;
-  if (end <= start) return 0;
-  return strtoll(s.substring(start, end).c_str(), nullptr, 10);
+String avkodaXmlEntiteter(String s) {
+  s.replace("<![CDATA[", "");
+  s.replace("]]>", "");
+  s.replace("&amp;", "&");
+  s.replace("&quot;", "\"");
+  s.replace("&apos;", "'");
+  s.replace("&#39;", "'");
+  s.replace("&lt;", "<");
+  s.replace("&gt;", ">");
+  s.replace("&ndash;", "–");
+  s.replace("&mdash;", "–");
+  s.replace("&#8211;", "–");
+  s.replace("&#8212;", "–");
+  s.replace("&nbsp;", " ");
+  s.trim();
+  return s;
 }
 
-String epochMsTillLokalTid(int64_t ms) {
-  if (ms <= 0) return "";
-  time_t sek = (time_t)(ms / 1000LL);
-  struct tm ti;
-  localtime_r(&sek, &ti);
+int manadTillNummer(const String& m) {
+  if (m == "Jan") return 1;
+  if (m == "Feb") return 2;
+  if (m == "Mar") return 3;
+  if (m == "Apr") return 4;
+  if (m == "May") return 5;
+  if (m == "Jun") return 6;
+  if (m == "Jul") return 7;
+  if (m == "Aug") return 8;
+  if (m == "Sep") return 9;
+  if (m == "Oct") return 10;
+  if (m == "Nov") return 11;
+  if (m == "Dec") return 12;
+  return 0;
+}
+
+long long civilTillEpochDagar(int ar, int manad, int dag) {
+  int y = ar - (manad <= 2 ? 1 : 0);
+  int era = (y >= 0 ? y : y - 399) / 400;
+  unsigned yoe = (unsigned)(y - era * 400);
+  unsigned doy = (153 * (manad + (manad > 2 ? -3 : 9)) + 2) / 5 + dag - 1;
+  unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+  return (long long)era * 146097LL + (long long)doe - 719468LL;
+}
+
+String utcSekTillLokalTid(long long utcSek) {
+  time_t t = (time_t)utcSek;
+  struct tm lokal;
+  localtime_r(&t, &lokal);
   char buf[8];
-  snprintf(buf, sizeof(buf), "%02d:%02d", ti.tm_hour, ti.tm_min);
+  snprintf(buf, sizeof(buf), "%02d:%02d", lokal.tm_hour, lokal.tm_min);
   return String(buf);
 }
 
+// Stöder både ISO 8601 (t.ex. "2026-12-11T15:10:00+01:00" / "Z") och RFC 2822 ("Fri, 11 Dec 2026 15:10:00 +0100")
+String datumTillLokalTid(const String& datumStr) {
+  String s = datumStr;
+  s.trim();
+  if (s.length() < 16) return "";
+
+  // 1. ISO 8601 (Atom): YYYY-MM-DDTHH:MM:SS...
+  if (s.length() >= 19 && s[4] == '-' && s[7] == '-' && (s[10] == 'T' || s[10] == ' ')) {
+    int ar    = s.substring(0, 4).toInt();
+    int manad = s.substring(5, 7).toInt();
+    int dag   = s.substring(8, 10).toInt();
+    int tim   = s.substring(11, 13).toInt();
+    int min   = s.substring(14, 16).toInt();
+    int sek   = s.substring(17, 19).toInt();
+
+    long long utcSek = civilTillEpochDagar(ar, manad, dag) * 86400LL + tim * 3600LL + min * 60LL + sek;
+
+    // Leta efter tidszonsoffset (+HH:MM eller -HH:MM) efter sekunderna
+    int tzPos = -1;
+    for (int i = 19; i < (int)s.length(); i++) {
+      if (s[i] == '+' || s[i] == '-') { tzPos = i; break; }
+      if (s[i] == 'Z' || s[i] == 'z') break;
+    }
+    if (tzPos >= 0 && tzPos + 5 < (int)s.length()) {
+      int sign = (s[tzPos] == '-') ? -1 : 1;
+      int tzH = s.substring(tzPos + 1, tzPos + 3).toInt();
+      int tzM = (s[tzPos + 3] == ':')
+                ? s.substring(tzPos + 4, tzPos + 6).toInt()
+                : s.substring(tzPos + 3, tzPos + 5).toInt();
+      utcSek -= sign * (tzH * 3600LL + tzM * 60LL);
+    }
+    return utcSekTillLokalTid(utcSek);
+  }
+
+  // 2. RFC 2822 (RSS): "Fri, 11 Dec 2026 15:10:00 +0100"
+  int komma = s.indexOf(',');
+  if (komma >= 0) s = s.substring(komma + 1);
+  s.trim();
+
+  int sp1 = s.indexOf(' ');
+  if (sp1 < 0) return "";
+  int dag = s.substring(0, sp1).toInt();
+
+  int sp2 = s.indexOf(' ', sp1 + 1);
+  if (sp2 < 0) return "";
+  int manad = manadTillNummer(s.substring(sp1 + 1, sp2));
+
+  int sp3 = s.indexOf(' ', sp2 + 1);
+  if (sp3 < 0) return "";
+  int ar = s.substring(sp2 + 1, sp3).toInt();
+
+  int sp4 = s.indexOf(' ', sp3 + 1);
+  String tidDel = (sp4 > 0) ? s.substring(sp3 + 1, sp4) : s.substring(sp3 + 1);
+  String tzDel  = (sp4 > 0) ? s.substring(sp4 + 1) : "";
+  tzDel.trim();
+
+  if (tidDel.length() < 5 || manad == 0 || ar < 2000) return "";
+  int tim = tidDel.substring(0, 2).toInt();
+  int min = tidDel.substring(3, 5).toInt();
+  int sek = (tidDel.length() >= 8) ? tidDel.substring(6, 8).toInt() : 0;
+
+  long long utcSek = civilTillEpochDagar(ar, manad, dag) * 86400LL + tim * 3600LL + min * 60LL + sek;
+
+  if (tzDel.length() == 5 && (tzDel[0] == '+' || tzDel[0] == '-')) {
+    int sign = (tzDel[0] == '-') ? -1 : 1;
+    int tzH = tzDel.substring(1, 3).toInt();
+    int tzM = tzDel.substring(3, 5).toInt();
+    utcSek -= sign * (tzH * 3600LL + tzM * 60LL);
+  }
+  return utcSekTillLokalTid(utcSek);
+}
+
+bool arStartTag(const String& tag, const char* namn) {
+  int nLen = strlen(namn);
+  if ((int)tag.length() < nLen) return false;
+  if (!tag.startsWith(namn)) return false;
+  if ((int)tag.length() == nLen) return true;
+  char c = tag[nLen];
+  return (c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '/');
+}
+
 void hamtaNyheterSR() {
-  if (WiFi.status() != WL_CONNECTED) return;
+  if (WiFi.status() != WL_CONNECTED) {
+    senasteNyhetsStatus = "Inget WiFi";
+    return;
+  }
 
   WiFiClientSecure client;
   client.setInsecure();
 
   HTTPClient http;
-  String url = String(srNewsUrl) + "&_=" + String(millis());
+  String url = String(srRssUrl) + "?_=" + String(millis());
   http.begin(client, url);
   http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
   http.setTimeout(HTTP_TIMEOUT_MS);
+  http.setUserAgent("Mozilla/5.0 (compatible; SeniorkalenderESP32/1.0)");
+  http.addHeader("Accept", "application/atom+xml, application/rss+xml, application/xml, text/xml, */*");
   http.addHeader("Accept-Encoding", "identity");
   http.addHeader("Cache-Control", "no-cache");
 
   int httpCode = http.GET();
   if (httpCode == 200) {
-    StaticJsonDocument<128> filter;
-    filter["articles"][0]["title"] = true;
-    filter["articles"][0]["publisheddateutc"] = true;
-    filter["articles"][0]["updateddateutc"] = true;
+    WiFiClient* stream = http.getStreamPtr();
+    Nyhet tempLista[MAX_NYHETER];
+    int antalTemp = 0;
 
-    DynamicJsonDocument doc(8192);
-    DeserializationError err = deserializeJson(doc, http.getStream(), DeserializationOption::Filter(filter));
-    if (!err) {
-      Nyhet tempLista[15];
-      int antalTemp = 0;
+    bool inneIPost = false;
+    String aktTitel = "";
+    String aktDatum = "";
+    String debugProv = "";
 
-      JsonArray arr = doc["articles"];
-      for (JsonObject obj : arr) {
-        if (antalTemp >= 15) break;
-        String titel = obj["title"] | "";
-        titel.trim();
-        if (titel.length() == 0) continue;
-
-        bool dubblett = false;
-        for (int k = 0; k < antalTemp; k++) {
-          if (tempLista[k].rubrik == titel) { dubblett = true; break; }
-        }
-        if (dubblett) continue;
-
-        String pub = obj["publisheddateutc"] | "";
-        if (pub.length() == 0) pub = obj["updateddateutc"] | "";
-        int64_t ms = tolkaSrDatumMs(pub);
-
-        tempLista[antalTemp].rubrik  = titel;
-        tempLista[antalTemp].epochMs = ms;
-        tempLista[antalTemp].tid     = epochMsTillLokalTid(ms);
-        antalTemp++;
+    unsigned long startMs = millis();
+    while ((http.connected() || stream->available()) &&
+           (millis() - startMs < HTTP_TIMEOUT_MS) &&
+           antalTemp < MAX_NYHETER) {
+      if (!stream->available()) {
+        delay(5);
+        continue;
       }
 
-      // Sortera nyaste först
-      for (int i = 0; i < antalTemp - 1; i++) {
-        for (int j = i + 1; j < antalTemp; j++) {
-          if (tempLista[j].epochMs > tempLista[i].epochMs) {
-            Nyhet tmp = tempLista[i];
-            tempLista[i] = tempLista[j];
-            tempLista[j] = tmp;
+      String segment = stream->readStringUntil('>');
+      if (segment.length() == 0) continue;
+
+      if (debugProv.length() < 90) {
+        debugProv += segment + ">";
+      }
+
+      int tagStart = segment.lastIndexOf('<');
+      if (tagStart < 0) continue;
+
+      String textInnan = segment.substring(0, tagStart);
+      String tagInnehall = segment.substring(tagStart + 1);
+      tagInnehall.trim();
+
+      if (arStartTag(tagInnehall, "item") || arStartTag(tagInnehall, "entry")) {
+        inneIPost = true;
+        aktTitel = "";
+        aktDatum = "";
+      } else if (inneIPost && tagInnehall == "/title") {
+        aktTitel = avkodaXmlEntiteter(textInnan);
+      } else if (inneIPost && (tagInnehall == "/pubDate" || tagInnehall == "/published" || tagInnehall == "/updated")) {
+        if (aktDatum.length() == 0 || tagInnehall == "/published" || tagInnehall == "/pubDate") {
+          aktDatum = avkodaXmlEntiteter(textInnan);
+        }
+      } else if (inneIPost && (tagInnehall == "/item" || tagInnehall == "/entry")) {
+        inneIPost = false;
+        if (aktTitel.length() > 0) {
+          bool dubblett = false;
+          for (int k = 0; k < antalTemp; k++) {
+            if (tempLista[k].rubrik == aktTitel) { dubblett = true; break; }
+          }
+          if (!dubblett) {
+            tempLista[antalTemp].rubrik = aktTitel;
+            tempLista[antalTemp].tid    = datumTillLokalTid(aktDatum);
+            antalTemp++;
           }
         }
       }
-
-      if (antalTemp > 0) {
-        antalNyheter = (antalTemp < MAX_NYHETER) ? antalTemp : MAX_NYHETER;
-        for (int i = 0; i < antalNyheter; i++) {
-          nyheter[i] = tempLista[i];
-        }
-      }
     }
+
+    if (antalTemp > 0) {
+      antalNyheter = antalTemp;
+      for (int i = 0; i < antalNyheter; i++) {
+        nyheter[i] = tempLista[i];
+      }
+      senasteNyhetsStatus = "OK (" + String(antalNyheter) + " st)";
+    } else {
+      debugProv.replace("<", "&lt;");
+      debugProv.replace(">", "&gt;");
+      senasteNyhetsStatus = "HTTP 200 men 0 poster. Start: " + debugProv.substring(0, 90);
+    }
+  } else {
+    senasteNyhetsStatus = "HTTP-fel: " + String(httpCode);
   }
   http.end();
 }
@@ -856,7 +993,7 @@ void konfigureraWebbServer() {
                   "<p><b>IP:</b> " + WiFi.localIP().toString() + "<br>"
                   "<b>Inne:</b> " + (harInneTemp ? String(inneTemp, 1) + " &deg;C" : String("-")) + "<br>"
                   "<b>Ute:</b> " + (harUtetemp ? String(utetemp, 1) + " &deg;C" : String("-")) + "<br>"
-                  "<b>Antal nyheter i minne:</b> " + String(antalNyheter) + "</p>"
+                  "<b>Nyhetsstatus:</b> " + senasteNyhetsStatus + "</p>"
                   "<form action='/refresh' method='POST' style='display:inline'><button>Hämta data &amp; rita om nu</button></form>"
                   "<form action='/reboot' method='POST' style='display:inline'><button>Starta om ESP32</button></form>"
                   "<p><a class='btn' href='/update'>OTA Firmware-uppdatering (.bin)</a></p>"
