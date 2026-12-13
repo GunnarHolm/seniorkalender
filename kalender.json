@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-13 00:15",
-  "utetemp": -1.0,
+  "uppdaterad": "2026-12-13 11:06",
+  "utetemp": -1.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "03:00",
-      "temp": -2,
-      "ikon": "sno",
-      "nederbord": 0.7
-    },
-    {
-      "tid": "09:00",
-      "temp": -2,
-      "ikon": "sno",
-      "nederbord": 0.2
-    },
-    {
-      "tid": "15:00",
+      "tid": "14:00",
       "temp": -2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "21:00",
+      "tid": "20:00",
+      "temp": -3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "02:00",
+      "temp": -3,
+      "ikon": "halvklart",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
       "temp": -2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "20:27",
-      "rubrik": "Tidigare militärtoppen: Explosionerna bör utredas som möjligt sabotage"
+      "tid": "11:01",
+      "rubrik": "På plats i Serbien efter explosionerna: ”Ett land i chock”"
     },
     {
-      "tid": "18:20",
-      "rubrik": "Israel: Åtta Hamasmedlemmar döda i attackvåg mot Gaza"
+      "tid": "05:39",
+      "rubrik": "Trump: Putin kommer att delta på G20 digitalt"
     },
     {
-      "tid": "18:06",
-      "rubrik": "Serbien utlyser tre dagars landssorg"
+      "tid": "03:00",
+      "rubrik": "Knivskurne läkaren Stellan tillbaka – vill ha öppna dörrar"
     },
     {
-      "tid": "17:15",
-      "rubrik": "AI-träning i Kenya kritiseras – arbetarnas psykiska hälsa i kläm"
+      "tid": "01:19",
+      "rubrik": "Tre dagars landssorg i Serbien efter explosionen"
     }
   ]
 }
