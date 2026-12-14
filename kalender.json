@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-13 11:06",
-  "utetemp": -1.7,
+  "uppdaterad": "2026-12-14 03:02",
+  "utetemp": -1.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "14:00",
+      "tid": "06:00",
       "temp": -2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "20:00",
-      "temp": -3,
+      "tid": "12:00",
+      "temp": -1,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "02:00",
+      "tid": "18:00",
+      "temp": -2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "00:00",
       "temp": -3,
       "ikon": "halvklart",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "08:00",
-      "temp": -2,
-      "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "11:01",
-      "rubrik": "På plats i Serbien efter explosionerna: ”Ett land i chock”"
+      "tid": "01:04",
+      "rubrik": "Chans att se Gemeniderna i natt"
     },
     {
-      "tid": "05:39",
-      "rubrik": "Trump: Putin kommer att delta på G20 digitalt"
+      "tid": "22:16",
+      "rubrik": "Regeringens besked om elskatten – slopar indexeringen"
     },
     {
-      "tid": "03:00",
-      "rubrik": "Knivskurne läkaren Stellan tillbaka – vill ha öppna dörrar"
+      "tid": "20:12",
+      "rubrik": "Hundar herrelösa efter explosionerna i Baric: ”Uppskrämda”"
     },
     {
-      "tid": "01:19",
-      "rubrik": "Tre dagars landssorg i Serbien efter explosionen"
+      "tid": "19:18",
+      "rubrik": "Barn kan förlora medborgarskap om föräldrar gör fel"
     }
   ]
 }
