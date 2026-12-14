@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-14 03:02",
-  "utetemp": -1.4,
+  "uppdaterad": "2026-12-14 18:45",
+  "utetemp": -1.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "06:00",
-      "temp": -2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "12:00",
-      "temp": -1,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "18:00",
-      "temp": -2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "00:00",
+      "tid": "22:00",
       "temp": -3,
-      "ikon": "halvklart",
+      "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "04:00",
+      "temp": -4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "10:00",
+      "temp": 0,
+      "ikon": "sno",
+      "nederbord": 0.2
+    },
+    {
+      "tid": "16:00",
+      "temp": 1,
+      "ikon": "regn",
+      "nederbord": 0.3
     }
   ],
   "nyheter": [
     {
-      "tid": "01:04",
-      "rubrik": "Chans att se Gemeniderna i natt"
+      "tid": "18:17",
+      "rubrik": "Putins ord på toppmötet: ”Ingen invasion”"
     },
     {
-      "tid": "22:16",
-      "rubrik": "Regeringens besked om elskatten – slopar indexeringen"
+      "tid": "18:14",
+      "rubrik": "Pourmokhtari vill förbjuda slöja i skolan – därför har hon ändrat sig"
     },
     {
-      "tid": "20:12",
-      "rubrik": "Hundar herrelösa efter explosionerna i Baric: ”Uppskrämda”"
+      "tid": "17:10",
+      "rubrik": "Experten: Det ska du inte ha i julgransfoten"
     },
     {
-      "tid": "19:18",
-      "rubrik": "Barn kan förlora medborgarskap om föräldrar gör fel"
+      "tid": "16:57",
+      "rubrik": "G20-möte på Trumps golfklubb: ”Genomsyras av Trumps varumärke”"
     }
   ]
 }
