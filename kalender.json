@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-16 18:39",
-  "utetemp": 6.4,
+  "uppdaterad": "2026-12-17 00:36",
+  "utetemp": 5.5,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,16 +50,10 @@
   ],
   "vader": [
     {
-      "tid": "22:00",
-      "temp": 5,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "04:00",
-      "temp": 5,
+      "temp": 6,
       "ikon": "regn",
-      "nederbord": 0.1
+      "nederbord": 0.2
     },
     {
       "tid": "10:00",
@@ -72,24 +66,30 @@
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "22:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "17:44",
-      "rubrik": "Handelsavtal mellan Indien och EU: ”23 000 svenska jobb”"
+      "tid": "23:28",
+      "rubrik": "FN misslyckades enas om ny chef för elfte gången"
     },
     {
-      "tid": "17:19",
-      "rubrik": "Experten: Matindustrin kan behöva cyberhjälp av staten"
+      "tid": "22:43",
+      "rubrik": "Zelenskyj dök upp på EU-mötet – åker hem tomhänt"
     },
     {
-      "tid": "17:15",
-      "rubrik": "Kristersson: Kan bli nytt elstöd i januari"
+      "tid": "22:10",
+      "rubrik": "Europas nya luftvärnssystem Freyja ska testas 2027"
     },
     {
-      "tid": "17:13",
-      "rubrik": "Ginna Lindberg: ”Klyftan mellan Trump och Europa vidgas”"
+      "tid": "22:09",
+      "rubrik": "SKR varnar för urholkade statsbidrag: ”Sluta smygförstatliga”"
     }
   ]
 }
