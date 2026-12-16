@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-16 07:49",
-  "utetemp": 1.6,
+  "uppdaterad": "2026-12-16 18:39",
+  "utetemp": 6.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.5
-    },
-    {
-      "tid": "17:00",
+      "tid": "22:00",
       "temp": 5,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "23:00",
-      "temp": 4,
+      "tid": "04:00",
+      "temp": 5,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.1
     },
     {
-      "tid": "05:00",
-      "temp": 5,
+      "tid": "10:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "16:00",
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "07:26",
-      "rubrik": "Gul varning för halka – olyckor på flera håll"
+      "tid": "17:44",
+      "rubrik": "Handelsavtal mellan Indien och EU: ”23 000 svenska jobb”"
     },
     {
-      "tid": "06:17",
-      "rubrik": "Tysk delstat väntas bryta med public service"
+      "tid": "17:19",
+      "rubrik": "Experten: Matindustrin kan behöva cyberhjälp av staten"
     },
     {
-      "tid": "06:00",
-      "rubrik": "Antalet arbetslösa väntas sjunka till lägsta nivån på 20 år"
+      "tid": "17:15",
+      "rubrik": "Kristersson: Kan bli nytt elstöd i januari"
     },
     {
-      "tid": "06:00",
-      "rubrik": "Tillverkar delar till ryskt stridsflyg – med Sandvik-verktyg"
+      "tid": "17:13",
+      "rubrik": "Ginna Lindberg: ”Klyftan mellan Trump och Europa vidgas”"
     }
   ]
 }
