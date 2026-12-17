@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-17 00:36",
-  "utetemp": 5.5,
+  "uppdaterad": "2026-12-17 04:38",
+  "utetemp": 6.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,31 +50,39 @@
   ],
   "vader": [
     {
-      "tid": "04:00",
-      "temp": 6,
+      "tid": "08:00",
+      "temp": 5,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.1
     },
     {
-      "tid": "10:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "16:00",
+      "tid": "14:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "22:00",
-      "temp": 2,
+      "tid": "20:00",
+      "temp": 1,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "02:00",
+      "temp": 1,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "03:00",
+      "rubrik": "Vårdfack går ihop och kräver sänkt arbetstid"
+    },
+    {
+      "tid": "01:03",
+      "rubrik": "Juridiskt bakslag för Le Pen – kan portas från valet"
+    },
     {
       "tid": "23:28",
       "rubrik": "FN misslyckades enas om ny chef för elfte gången"
@@ -82,14 +90,6 @@
     {
       "tid": "22:43",
       "rubrik": "Zelenskyj dök upp på EU-mötet – åker hem tomhänt"
-    },
-    {
-      "tid": "22:10",
-      "rubrik": "Europas nya luftvärnssystem Freyja ska testas 2027"
-    },
-    {
-      "tid": "22:09",
-      "rubrik": "SKR varnar för urholkade statsbidrag: ”Sluta smygförstatliga”"
     }
   ]
 }
