@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-17 17:58",
-  "utetemp": 2.6,
+  "uppdaterad": "2026-12-18 00:59",
+  "utetemp": 2.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "03:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "09:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "15:00",
+      "tid": "04:00",
       "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "10:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "16:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "22:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "17:56",
-      "rubrik": "Burnham vill avskaffa en av världens äldsta politiska församlingar"
+      "tid": "23:04",
+      "rubrik": "Tiktok får böta 22 miljarder – måste stoppa oändligt scroll"
     },
     {
-      "tid": "17:50",
-      "rubrik": "Höga elpriser kan hota Sveriges tillväxt: ”Mycket dåligt”"
+      "tid": "21:06",
+      "rubrik": "Eisenkot godkänner nya bosättningar på Västbanken"
     },
     {
-      "tid": "17:36",
-      "rubrik": "Polisen slår till mot kryptorånare: 60-tal gripna"
+      "tid": "20:43",
+      "rubrik": "Trafikverkets vädjan i jultrafiken: Välj de stora vägarna"
     },
     {
-      "tid": "17:35",
-      "rubrik": "Intern kritik efter Mattson Wagenius (C) sexköpsutspel"
+      "tid": "20:23",
+      "rubrik": "Norge vill förbjuda jakt på ekorrar"
     }
   ]
 }
