@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-17 11:38",
-  "utetemp": 4.1,
+  "uppdaterad": "2026-12-17 17:58",
+  "utetemp": 2.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,12 +50,6 @@
   ],
   "vader": [
     {
-      "tid": "15:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "21:00",
       "temp": 2,
       "ikon": "moln",
@@ -72,24 +66,30 @@
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "15:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "11:28",
-      "rubrik": "Thand Ringqvist (C): ”Vi ska vara ett av världens främsta AI-länder”"
+      "tid": "17:56",
+      "rubrik": "Burnham vill avskaffa en av världens äldsta politiska församlingar"
     },
     {
-      "tid": "11:15",
-      "rubrik": "Direktrapport om trafik och väder under julhelgen"
+      "tid": "17:50",
+      "rubrik": "Höga elpriser kan hota Sveriges tillväxt: ”Mycket dåligt”"
     },
     {
-      "tid": "08:09",
-      "rubrik": "Nya landsbygdsministern: Legalisera cannabis"
+      "tid": "17:36",
+      "rubrik": "Polisen slår till mot kryptorånare: 60-tal gripna"
     },
     {
-      "tid": "06:54",
-      "rubrik": "Nya krav på sopsortering – men många hinner inte ordna"
+      "tid": "17:35",
+      "rubrik": "Intern kritik efter Mattson Wagenius (C) sexköpsutspel"
     }
   ]
 }
