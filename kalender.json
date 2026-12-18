@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-18 04:59",
-  "utetemp": 3.2,
+  "uppdaterad": "2026-12-18 11:21",
+  "utetemp": 3.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,20 +50,14 @@
   ],
   "vader": [
     {
-      "tid": "08:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "14:00",
-      "temp": 3,
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
       "tid": "20:00",
-      "temp": 3,
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
@@ -72,24 +66,30 @@
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 0.1
     }
   ],
   "nyheter": [
     {
-      "tid": "04:53",
-      "rubrik": "Kina om USA:s bilförbud: ”Politiskt vapen”"
+      "tid": "10:36",
+      "rubrik": "Så mycket får du i pension nästa år"
     },
     {
-      "tid": "04:11",
-      "rubrik": "Centerns kvinnoförbund växer i protest mot egna partiet"
+      "tid": "10:05",
+      "rubrik": "Leksaksbutiken gör comeback i Sverige"
     },
     {
-      "tid": "03:56",
-      "rubrik": "Utredning: Fortsatt hot mot judar i Australien"
+      "tid": "10:04",
+      "rubrik": "Expertrådet varnar: Sverige skyddar sig för långsamt mot klimatförändringar"
     },
     {
-      "tid": "03:05",
-      "rubrik": "Arabvärlden tvivlar på förändring efter Israels maktskifte"
+      "tid": "09:47",
+      "rubrik": "Folkhälsomyndigheten: Influensa och covid-19 fortsätter att öka"
     }
   ]
 }
