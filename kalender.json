@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-18 00:59",
-  "utetemp": 2.8,
+  "uppdaterad": "2026-12-18 04:59",
+  "utetemp": 3.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "04:00",
+      "tid": "08:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "10:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "16:00",
+      "tid": "14:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "22:00",
+      "tid": "20:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "02:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "23:04",
-      "rubrik": "Tiktok får böta 22 miljarder – måste stoppa oändligt scroll"
+      "tid": "04:53",
+      "rubrik": "Kina om USA:s bilförbud: ”Politiskt vapen”"
     },
     {
-      "tid": "21:06",
-      "rubrik": "Eisenkot godkänner nya bosättningar på Västbanken"
+      "tid": "04:11",
+      "rubrik": "Centerns kvinnoförbund växer i protest mot egna partiet"
     },
     {
-      "tid": "20:43",
-      "rubrik": "Trafikverkets vädjan i jultrafiken: Välj de stora vägarna"
+      "tid": "03:56",
+      "rubrik": "Utredning: Fortsatt hot mot judar i Australien"
     },
     {
-      "tid": "20:23",
-      "rubrik": "Norge vill förbjuda jakt på ekorrar"
+      "tid": "03:05",
+      "rubrik": "Arabvärlden tvivlar på förändring efter Israels maktskifte"
     }
   ]
 }
