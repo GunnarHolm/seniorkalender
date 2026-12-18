@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-18 21:39",
-  "utetemp": 3.3,
+  "uppdaterad": "2026-12-19 00:57",
+  "utetemp": 3.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,31 +50,39 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
+      "tid": "04:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "13:00",
+      "tid": "10:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.5
+      "nederbord": 0.1
     },
     {
-      "tid": "19:00",
+      "tid": "16:00",
       "temp": 3,
+      "ikon": "regn",
+      "nederbord": 0.3
+    },
+    {
+      "tid": "22:00",
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "23:15",
+      "rubrik": "Brandmän döms för att ha startat bränder – 138 döda"
+    },
+    {
+      "tid": "22:27",
+      "rubrik": "Luigi Mangione döms till drygt 35 års fängelse"
+    },
     {
       "tid": "21:07",
       "rubrik": "Rekordbeslag av pyroteknik – kan kopplas till hemmagjorda bomber"
@@ -82,14 +90,6 @@
     {
       "tid": "20:23",
       "rubrik": "C om avhoppen till Centerkvinnorna: ”Går utmärkt”"
-    },
-    {
-      "tid": "19:35",
-      "rubrik": "Över 90 000 flyr krigets Sudan till grannland"
-    },
-    {
-      "tid": "18:36",
-      "rubrik": "Politikreportern om regeringens oenighet kring Stegra"
     }
   ]
 }
