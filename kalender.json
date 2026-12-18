@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-18 11:21",
-  "utetemp": 3.7,
+  "uppdaterad": "2026-12-18 17:23",
+  "utetemp": 3.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,14 +50,8 @@
   ],
   "vader": [
     {
-      "tid": "14:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "20:00",
-      "temp": 4,
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
@@ -70,26 +64,32 @@
     {
       "tid": "08:00",
       "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "14:00",
+      "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.1
+      "nederbord": 0.5
     }
   ],
   "nyheter": [
     {
-      "tid": "10:36",
-      "rubrik": "Så mycket får du i pension nästa år"
+      "tid": "17:11",
+      "rubrik": "Nya attacker mot Krimbron – Ryssland tonar ner konsekvenserna"
     },
     {
-      "tid": "10:05",
-      "rubrik": "Leksaksbutiken gör comeback i Sverige"
+      "tid": "15:59",
+      "rubrik": "Förbud av det tyska ytterhögerpartiet AFD ska utredas"
     },
     {
-      "tid": "10:04",
-      "rubrik": "Expertrådet varnar: Sverige skyddar sig för långsamt mot klimatförändringar"
+      "tid": "13:57",
+      "rubrik": "Nebel häktas misstänkt för terroristbrott"
     },
     {
-      "tid": "09:47",
-      "rubrik": "Folkhälsomyndigheten: Influensa och covid-19 fortsätter att öka"
+      "tid": "13:37",
+      "rubrik": "Saab: Brasilien beställer 16 gripenplan"
     }
   ]
 }
