@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-18 17:23",
-  "utetemp": 3.4,
+  "uppdaterad": "2026-12-18 21:39",
+  "utetemp": 3.3,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "20:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "02:00",
+      "tid": "01:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "08:00",
+      "tid": "07:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "14:00",
+      "tid": "13:00",
       "temp": 4,
       "ikon": "regn",
       "nederbord": 0.5
+    },
+    {
+      "tid": "19:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "17:11",
-      "rubrik": "Nya attacker mot Krimbron – Ryssland tonar ner konsekvenserna"
+      "tid": "21:07",
+      "rubrik": "Rekordbeslag av pyroteknik – kan kopplas till hemmagjorda bomber"
     },
     {
-      "tid": "15:59",
-      "rubrik": "Förbud av det tyska ytterhögerpartiet AFD ska utredas"
+      "tid": "20:23",
+      "rubrik": "C om avhoppen till Centerkvinnorna: ”Går utmärkt”"
     },
     {
-      "tid": "13:57",
-      "rubrik": "Nebel häktas misstänkt för terroristbrott"
+      "tid": "19:35",
+      "rubrik": "Över 90 000 flyr krigets Sudan till grannland"
     },
     {
-      "tid": "13:37",
-      "rubrik": "Saab: Brasilien beställer 16 gripenplan"
+      "tid": "18:36",
+      "rubrik": "Politikreportern om regeringens oenighet kring Stegra"
     }
   ]
 }
