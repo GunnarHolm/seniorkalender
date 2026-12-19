@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-19 10:42",
-  "utetemp": 4.8,
+  "uppdaterad": "2026-12-19 16:13",
+  "utetemp": 4.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "14:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.4
-    },
-    {
-      "tid": "20:00",
+      "tid": "19:00",
       "temp": 3,
       "ikon": "regn",
       "nederbord": 0.1
     },
     {
-      "tid": "02:00",
+      "tid": "01:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "07:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "08:00",
-      "temp": 2,
+      "tid": "13:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "10:11",
-      "rubrik": "Kulturministern: Kultur bör vara förändringsbenägen"
+      "tid": "15:53",
+      "rubrik": "Szilvi reser till Israel med barnen trots UD:s avrådan"
     },
     {
-      "tid": "08:58",
-      "rubrik": "Misstänkt rånförsök – kan ha varit ute efter krypto"
+      "tid": "12:49",
+      "rubrik": "Mämätjan betalade för att slippa kinesiskt namn i Sverige"
     },
     {
-      "tid": "07:50",
-      "rubrik": "Tiotal döda i översvämningar i Ecuador"
+      "tid": "12:36",
+      "rubrik": "Expert om kryptorån: “Cyberbrott och våldsbrott flyter ihop”"
     },
     {
-      "tid": "06:00",
-      "rubrik": "Experten om AI-hotet: ”Blåser upp till storm”"
+      "tid": "12:04",
+      "rubrik": "USA godkänner vapenförsäljning till Israel – rundar kongressen"
     }
   ]
 }
