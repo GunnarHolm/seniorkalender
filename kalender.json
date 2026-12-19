@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-19 04:32",
-  "utetemp": 4.6,
+  "uppdaterad": "2026-12-19 10:42",
+  "utetemp": 4.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "07:00",
+      "tid": "14:00",
       "temp": 4,
+      "ikon": "regn",
+      "nederbord": 0.4
+    },
+    {
+      "tid": "20:00",
+      "temp": 3,
+      "ikon": "regn",
+      "nederbord": 0.1
+    },
+    {
+      "tid": "02:00",
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.3
-    },
-    {
-      "tid": "19:00",
-      "temp": 3,
-      "ikon": "regn",
-      "nederbord": 0.2
-    },
-    {
-      "tid": "01:00",
+      "tid": "08:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "03:43",
-      "rubrik": "Nya Epsteinfiler väcker hopp hos norska utredare"
+      "tid": "10:11",
+      "rubrik": "Kulturministern: Kultur bör vara förändringsbenägen"
     },
     {
-      "tid": "03:08",
-      "rubrik": "Minst en död efter ryska attacker i Zaporizjzja"
+      "tid": "08:58",
+      "rubrik": "Misstänkt rånförsök – kan ha varit ute efter krypto"
     },
     {
-      "tid": "23:15",
-      "rubrik": "Brandmän döms för att ha startat bränder – 138 döda"
+      "tid": "07:50",
+      "rubrik": "Tiotal döda i översvämningar i Ecuador"
     },
     {
-      "tid": "22:27",
-      "rubrik": "Luigi Mangione döms till drygt 35 års fängelse"
+      "tid": "06:00",
+      "rubrik": "Experten om AI-hotet: ”Blåser upp till storm”"
     }
   ]
 }
