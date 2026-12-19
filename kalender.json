@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-19 16:13",
-  "utetemp": 4.2,
+  "uppdaterad": "2026-12-19 20:11",
+  "utetemp": 3.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "19:00",
-      "temp": 3,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "01:00",
+      "tid": "23:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
+      "tid": "05:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "11:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
+      "tid": "17:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "15:53",
-      "rubrik": "Szilvi reser till Israel med barnen trots UD:s avrådan"
+      "tid": "19:55",
+      "rubrik": "Migranter utsätts för grova övergrepp vid varje gräns"
     },
     {
-      "tid": "12:49",
-      "rubrik": "Mämätjan betalade för att slippa kinesiskt namn i Sverige"
+      "tid": "19:09",
+      "rubrik": "Källor: Ryssland pekas ut för explosionerna i Serbien"
     },
     {
-      "tid": "12:36",
-      "rubrik": "Expert om kryptorån: “Cyberbrott och våldsbrott flyter ihop”"
+      "tid": "17:12",
+      "rubrik": "Varningen efter kryptorån: ”Kontakta polisen omedelbart”"
     },
     {
-      "tid": "12:04",
-      "rubrik": "USA godkänner vapenförsäljning till Israel – rundar kongressen"
+      "tid": "16:38",
+      "rubrik": "Bränslepriset pressar flyget – dyrare biljetter att vänta"
     }
   ]
 }
