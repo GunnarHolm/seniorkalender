@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-19 20:11",
-  "utetemp": 3.8,
+  "uppdaterad": "2026-12-19 23:23",
+  "utetemp": 3.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "23:00",
+      "tid": "02:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "05:00",
+      "tid": "08:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "11:00",
-      "temp": 2,
+      "tid": "14:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "17:00",
-      "temp": 3,
+      "tid": "20:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
+      "tid": "21:49",
+      "rubrik": "Åtta döda i israeliska attacker i Gaza på lördagen"
+    },
+    {
+      "tid": "21:33",
+      "rubrik": "Här kan du räkna med en vit jul"
+    },
+    {
+      "tid": "21:15",
+      "rubrik": "Elbolag fälls för vilseledande marknadsföring"
+    },
+    {
       "tid": "19:55",
       "rubrik": "Migranter utsätts för grova övergrepp vid varje gräns"
-    },
-    {
-      "tid": "19:09",
-      "rubrik": "Källor: Ryssland pekas ut för explosionerna i Serbien"
-    },
-    {
-      "tid": "17:12",
-      "rubrik": "Varningen efter kryptorån: ”Kontakta polisen omedelbart”"
-    },
-    {
-      "tid": "16:38",
-      "rubrik": "Bränslepriset pressar flyget – dyrare biljetter att vänta"
     }
   ]
 }
