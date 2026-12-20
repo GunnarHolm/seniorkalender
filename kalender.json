@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-20 21:49",
-  "utetemp": 4.5,
+  "uppdaterad": "2026-12-21 00:59",
+  "utetemp": 4.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,28 +50,28 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
-      "temp": 5,
+      "tid": "04:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 0.2
+    },
+    {
+      "tid": "10:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 1.8
+    },
+    {
+      "tid": "16:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 0.6
+    },
+    {
+      "tid": "22:00",
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
-    },
-    {
-      "tid": "07:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.3
-    },
-    {
-      "tid": "13:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.5
-    },
-    {
-      "tid": "19:00",
-      "temp": 2,
-      "ikon": "regn",
-      "nederbord": 0.3
     }
   ],
   "nyheter": [
