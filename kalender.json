@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-20 07:41",
-  "utetemp": 3.4,
+  "uppdaterad": "2026-12-20 13:56",
+  "utetemp": 3.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "17:00",
-      "temp": 3,
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
       "tid": "23:00",
       "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
+      "ikon": "regn",
+      "nederbord": 0.1
     },
     {
       "tid": "05:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.6
+      "nederbord": 0.3
+    },
+    {
+      "tid": "11:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 3.5
     }
   ],
   "nyheter": [
     {
-      "tid": "06:36",
-      "rubrik": "Nio avrättade i Jordanien"
+      "tid": "13:54",
+      "rubrik": "Donald Trump: Har lämnat in rapport om valfusk"
     },
     {
-      "tid": "05:58",
-      "rubrik": "Trots terrorn – nu hyllas ”Järn-Felix” igen i Ryssland"
+      "tid": "13:36",
+      "rubrik": "Nya ukrainska attacker mot Krimbron: ”Prestigeprojekt för Putin”"
     },
     {
-      "tid": "05:55",
-      "rubrik": "Omar överlevde det brutala fängelset - återvände dit för första gången"
+      "tid": "13:01",
+      "rubrik": "Julia i Kyjiv tror inte på vapenvila: ”Känner ingen julstämning”"
     },
     {
-      "tid": "05:51",
-      "rubrik": "Energiexpert: ”Gigantisk potential att spara energi i industrin”"
+      "tid": "07:43",
+      "rubrik": "Populära spelet förbjuds i Iran"
     }
   ]
 }
