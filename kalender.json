@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-20 18:33",
-  "utetemp": 3.8,
+  "uppdaterad": "2026-12-20 21:49",
+  "utetemp": 4.5,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
-      "temp": 4,
+      "tid": "01:00",
+      "temp": 5,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "03:00",
+      "tid": "07:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.3
     },
     {
-      "tid": "09:00",
+      "tid": "13:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 1.8
+      "nederbord": 0.5
     },
     {
-      "tid": "15:00",
-      "temp": 4,
+      "tid": "19:00",
+      "temp": 2,
       "ikon": "regn",
-      "nederbord": 0.9
+      "nederbord": 0.3
     }
   ],
   "nyheter": [
     {
-      "tid": "18:26",
-      "rubrik": "Juldesinformation sprids: ”Stoppa Grincharna”"
+      "tid": "21:22",
+      "rubrik": "USA väntas införa restriktioner för export av mikrochip"
     },
     {
-      "tid": "16:37",
-      "rubrik": "Är det värt att betala för vaccin med tanke på effekten?"
+      "tid": "20:15",
+      "rubrik": "Därför lagrar företagen dina personuppgifter"
     },
     {
-      "tid": "16:25",
-      "rubrik": "Skottlossning vid protester i Libanon – två döda"
+      "tid": "19:51",
+      "rubrik": "Ikea drabbat av dataläcka"
     },
     {
-      "tid": "16:19",
-      "rubrik": "Vad säger ni till de som är rädda för vaccin?"
+      "tid": "19:22",
+      "rubrik": "Kampanj mot höga elavgifter – politiker får tusentals mejl"
     }
   ]
 }
