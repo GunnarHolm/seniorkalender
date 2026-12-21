@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-21 00:59",
+  "uppdaterad": "2026-12-21 05:00",
   "utetemp": 4.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "04:00",
+      "tid": "08:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.9
     },
     {
-      "tid": "10:00",
+      "tid": "14:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 1.8
+      "nederbord": 0.8
     },
     {
-      "tid": "16:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.6
+      "tid": "20:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
     },
     {
-      "tid": "22:00",
+      "tid": "02:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
+      "tid": "03:59",
+      "rubrik": "Fem kärnkraftsreaktorer kan få 80-årigt liv"
+    },
+    {
+      "tid": "02:56",
+      "rubrik": "Växande fattigdom i Ukraina – pensionärer köar för mat"
+    },
+    {
+      "tid": "02:55",
+      "rubrik": "Åtta personer döda efter skjutning i Colombia"
+    },
+    {
       "tid": "21:22",
       "rubrik": "USA väntas införa restriktioner för export av mikrochip"
-    },
-    {
-      "tid": "20:15",
-      "rubrik": "Därför lagrar företagen dina personuppgifter"
-    },
-    {
-      "tid": "19:51",
-      "rubrik": "Ikea drabbat av dataläcka"
-    },
-    {
-      "tid": "19:22",
-      "rubrik": "Kampanj mot höga elavgifter – politiker får tusentals mejl"
     }
   ]
 }
