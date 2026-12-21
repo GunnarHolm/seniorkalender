@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-21 05:00",
+  "uppdaterad": "2026-12-21 13:05",
   "utetemp": 4.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "08:00",
+      "tid": "16:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.9
+      "nederbord": 0.3
     },
     {
-      "tid": "14:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.8
-    },
-    {
-      "tid": "20:00",
+      "tid": "22:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "02:00",
+      "tid": "04:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "10:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "03:59",
-      "rubrik": "Fem kärnkraftsreaktorer kan få 80-årigt liv"
+      "tid": "12:44",
+      "rubrik": "Nu börjar kampen om din lön – här är fackens krav"
     },
     {
-      "tid": "02:56",
-      "rubrik": "Växande fattigdom i Ukraina – pensionärer köar för mat"
+      "tid": "12:43",
+      "rubrik": "Grönland förberedde sig för amerikanskt bortförande av Nielsen"
     },
     {
-      "tid": "02:55",
-      "rubrik": "Åtta personer döda efter skjutning i Colombia"
+      "tid": "12:22",
+      "rubrik": "Färjor ersätter tågtrafiken mellan Ryssland och Krim"
     },
     {
-      "tid": "21:22",
-      "rubrik": "USA väntas införa restriktioner för export av mikrochip"
+      "tid": "12:12",
+      "rubrik": "Granskning: Valmyndighetens stöd till kommunerna brister"
     }
   ]
 }
