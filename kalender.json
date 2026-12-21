@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-21 13:05",
-  "utetemp": 4.8,
+  "uppdaterad": "2026-12-21 22:11",
+  "utetemp": 3.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "16:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.3
-    },
-    {
-      "tid": "22:00",
+      "tid": "01:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "04:00",
+      "tid": "07:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "10:00",
+      "tid": "13:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "19:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "12:44",
-      "rubrik": "Nu börjar kampen om din lön – här är fackens krav"
+      "tid": "21:55",
+      "rubrik": "Experten: Smältande isar driver isbjörnar mot Island"
     },
     {
-      "tid": "12:43",
-      "rubrik": "Grönland förberedde sig för amerikanskt bortförande av Nielsen"
+      "tid": "21:21",
+      "rubrik": "Suhonen döms för förtal: ”Ber om ursäkt”"
     },
     {
-      "tid": "12:22",
-      "rubrik": "Färjor ersätter tågtrafiken mellan Ryssland och Krim"
+      "tid": "20:31",
+      "rubrik": "Tidigare arméchef gripen för hamnexplosionen i Beirut"
     },
     {
-      "tid": "12:12",
-      "rubrik": "Granskning: Valmyndighetens stöd till kommunerna brister"
+      "tid": "19:41",
+      "rubrik": "Milisledare dödad i attack i Irak"
     }
   ]
 }
