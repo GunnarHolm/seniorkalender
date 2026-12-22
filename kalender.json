@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-22 18:17",
-  "utetemp": 3.0,
+  "uppdaterad": "2026-12-22 23:14",
+  "utetemp": 3.3,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
+      "tid": "02:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "14:00",
+      "temp": 2,
+      "ikon": "sol",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "20:00",
       "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "03:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "09:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "15:00",
-      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "17:44",
-      "rubrik": "Veto mot vindkraft: ”Södra Sverige bidrar med annat”"
+      "tid": "22:40",
+      "rubrik": "Uppgifter: Drönarattack bakom explosionerna i Serbien"
     },
     {
-      "tid": "17:24",
-      "rubrik": "Alling om låsningen i FN: ”Stormaktssoppa”"
+      "tid": "21:35",
+      "rubrik": "Tre myndigheter: Inför generell hastighetsgräns i städer"
     },
     {
-      "tid": "16:49",
-      "rubrik": "Skådepelaren om sämsta julklappen: ”Tiopack herrstrumpor”"
+      "tid": "20:47",
+      "rubrik": "Garplind tonar ner sjukdomskaoset: ”Kryddade lite i kvällstidningarna”"
     },
     {
-      "tid": "16:41",
-      "rubrik": "Flera i läkarteamet döms efter Maradonas död"
+      "tid": "20:46",
+      "rubrik": "Regeringen pausar delar av biståndet – tunga FN-organ berörs"
     }
   ]
 }
