@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-22 03:46",
-  "utetemp": 2.2,
+  "uppdaterad": "2026-12-22 10:38",
+  "utetemp": 2.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "07:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "13:00",
+      "tid": "14:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
+      "tid": "20:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "01:00",
+      "tid": "02:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "03:00",
-      "rubrik": "Svensk sjukvård räcker inte till vid ett storskaligt krig"
+      "tid": "10:14",
+      "rubrik": "Kritik mot Migrationsverket: Brister i kontroll av känsliga uppgifter"
     },
     {
-      "tid": "23:05",
-      "rubrik": "Säkerhetsrådet har enats om ny tillfällig chef för FN"
+      "tid": "10:10",
+      "rubrik": "Tungmetaller ökar antibiotikaresistensen i Ukraina"
     },
     {
-      "tid": "21:55",
-      "rubrik": "Experten: Smältande isar driver isbjörnar mot Island"
+      "tid": "10:01",
+      "rubrik": "Professor om nya tf generalsekreteraren i FN: ”Inte aktuell permanent”"
     },
     {
-      "tid": "21:21",
-      "rubrik": "Suhonen döms för förtal: ”Ber om ursäkt”"
+      "tid": "06:52",
+      "rubrik": "Torka hotar den indiska kardemummaskörden"
     }
   ]
 }
