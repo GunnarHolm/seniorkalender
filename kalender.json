@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-22 10:38",
-  "utetemp": 2.6,
+  "uppdaterad": "2026-12-22 18:17",
+  "utetemp": 3.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "14:00",
+      "tid": "21:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "20:00",
+      "tid": "03:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "02:00",
+      "tid": "09:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "08:00",
+      "tid": "15:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "10:14",
-      "rubrik": "Kritik mot Migrationsverket: Brister i kontroll av känsliga uppgifter"
+      "tid": "17:44",
+      "rubrik": "Veto mot vindkraft: ”Södra Sverige bidrar med annat”"
     },
     {
-      "tid": "10:10",
-      "rubrik": "Tungmetaller ökar antibiotikaresistensen i Ukraina"
+      "tid": "17:24",
+      "rubrik": "Alling om låsningen i FN: ”Stormaktssoppa”"
     },
     {
-      "tid": "10:01",
-      "rubrik": "Professor om nya tf generalsekreteraren i FN: ”Inte aktuell permanent”"
+      "tid": "16:49",
+      "rubrik": "Skådepelaren om sämsta julklappen: ”Tiopack herrstrumpor”"
     },
     {
-      "tid": "06:52",
-      "rubrik": "Torka hotar den indiska kardemummaskörden"
+      "tid": "16:41",
+      "rubrik": "Flera i läkarteamet döms efter Maradonas död"
     }
   ]
 }
