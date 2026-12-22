@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-21 22:11",
-  "utetemp": 3.0,
+  "uppdaterad": "2026-12-22 03:46",
+  "utetemp": 2.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,12 +50,6 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "07:00",
       "temp": 2,
       "ikon": "moln",
@@ -72,9 +66,23 @@
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "01:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "03:00",
+      "rubrik": "Svensk sjukvård räcker inte till vid ett storskaligt krig"
+    },
+    {
+      "tid": "23:05",
+      "rubrik": "Säkerhetsrådet har enats om ny tillfällig chef för FN"
+    },
     {
       "tid": "21:55",
       "rubrik": "Experten: Smältande isar driver isbjörnar mot Island"
@@ -82,14 +90,6 @@
     {
       "tid": "21:21",
       "rubrik": "Suhonen döms för förtal: ”Ber om ursäkt”"
-    },
-    {
-      "tid": "20:31",
-      "rubrik": "Tidigare arméchef gripen för hamnexplosionen i Beirut"
-    },
-    {
-      "tid": "19:41",
-      "rubrik": "Milisledare dödad i attack i Irak"
     }
   ]
 }
