@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-23 03:39",
-  "utetemp": 3.2,
+  "uppdaterad": "2026-12-23 10:16",
+  "utetemp": 0.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,14 +50,8 @@
   ],
   "vader": [
     {
-      "tid": "07:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "13:00",
-      "temp": 3,
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
@@ -72,24 +66,30 @@
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "07:00",
+      "temp": 4,
+      "ikon": "regn",
+      "nederbord": 0.2
     }
   ],
   "nyheter": [
     {
-      "tid": "02:31",
-      "rubrik": "Sju döda i ryska attacker inför planerade vapenvilan"
+      "tid": "08:03",
+      "rubrik": "Minst 31 döda i jordskred i Peru"
     },
     {
-      "tid": "01:07",
-      "rubrik": "Trump: Inga omedelbara planer på ny Iranattack"
+      "tid": "07:52",
+      "rubrik": "Svenskarnas sämsta julklappar: ”Fått en miljard gånger”"
     },
     {
-      "tid": "22:40",
-      "rubrik": "Uppgifter: Drönarattack bakom explosionerna i Serbien"
+      "tid": "06:20",
+      "rubrik": "Stegras bygge fortsätter under julen – trots ekonomisk oro"
     },
     {
-      "tid": "21:35",
-      "rubrik": "Tre myndigheter: Inför generell hastighetsgräns i städer"
+      "tid": "05:57",
+      "rubrik": "Zelenskyj: Första lyckade attacken med egen robot"
     }
   ]
 }
