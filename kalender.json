@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-23 10:16",
-  "utetemp": 0.7,
+  "uppdaterad": "2026-12-23 22:40",
+  "utetemp": 3.5,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "13:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "19:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "01:00",
+      "tid": "02:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
+      "tid": "08:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "14:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.3
+    },
+    {
+      "tid": "20:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "08:03",
-      "rubrik": "Minst 31 döda i jordskred i Peru"
+      "tid": "22:33",
+      "rubrik": "USA och Kina förlänger tullpausen"
     },
     {
-      "tid": "07:52",
-      "rubrik": "Svenskarnas sämsta julklappar: ”Fått en miljard gånger”"
+      "tid": "21:50",
+      "rubrik": "Virussmockan fortsätter – då väntas toppen"
     },
     {
-      "tid": "06:20",
-      "rubrik": "Stegras bygge fortsätter under julen – trots ekonomisk oro"
+      "tid": "19:51",
+      "rubrik": "Johanna och Martinas ovanliga jultradition: ”Den viktigaste”"
     },
     {
-      "tid": "05:57",
-      "rubrik": "Zelenskyj: Första lyckade attacken med egen robot"
+      "tid": "19:21",
+      "rubrik": "Flera döda i ryska attacker – Röda korsetbyggnad i lågor i Kyjiv"
     }
   ]
 }
