@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-24 17:39",
-  "utetemp": 4.2,
+  "uppdaterad": "2026-12-24 22:42",
+  "utetemp": 3.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "21:00",
+      "tid": "02:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "14:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "03:00",
+      "tid": "20:00",
       "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "09:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "15:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
+      "ikon": "regn",
+      "nederbord": 0.2
     }
   ],
   "nyheter": [
     {
+      "tid": "20:13",
+      "rubrik": "Flera kommuner måste stärka säkerhetsskydd"
+    },
+    {
+      "tid": "18:42",
+      "rubrik": "Oväder runt om i USA – hundratals flygavgångar inställda"
+    },
+    {
+      "tid": "18:08",
+      "rubrik": "Därför firas julen i januari i Ryssland och Egypten"
+    },
+    {
       "tid": "17:17",
       "rubrik": "SOFF ser ökad hotbild mot försvarsindustrin: Vill försvåra Ukrainastöd"
-    },
-    {
-      "tid": "17:15",
-      "rubrik": "Både Ryssland och Ukraina anklagas för att bryta mot vapenvila"
-    },
-    {
-      "tid": "16:51",
-      "rubrik": "Prästens julbudskap i södra Libanon: Stanna kvar och be för fred"
-    },
-    {
-      "tid": "15:47",
-      "rubrik": "Ukraina och Ryssland uppges lämna över döda soldater"
     }
   ]
 }
