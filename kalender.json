@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-24 10:02",
-  "utetemp": 4.4,
+  "uppdaterad": "2026-12-24 17:39",
+  "utetemp": 4.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "13:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "19:00",
+      "tid": "21:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "01:00",
-      "temp": 3,
+      "tid": "03:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
-      "temp": 3,
+      "tid": "09:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "15:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "09:44",
-      "rubrik": "Bank-id utsatta för överbelastningsattack"
+      "tid": "17:17",
+      "rubrik": "SOFF ser ökad hotbild mot försvarsindustrin: Vill försvåra Ukrainastöd"
     },
     {
-      "tid": "09:41",
-      "rubrik": "Vapenvila mellan Ukraina och Ryssland inför julhelgen"
+      "tid": "17:15",
+      "rubrik": "Både Ryssland och Ukraina anklagas för att bryta mot vapenvila"
     },
     {
-      "tid": "09:04",
-      "rubrik": "Brasilien inför turistskatt – då blir det dyrare"
+      "tid": "16:51",
+      "rubrik": "Prästens julbudskap i södra Libanon: Stanna kvar och be för fred"
     },
     {
-      "tid": "08:03",
-      "rubrik": "Över 60 döda efter jordskredet i Peru"
+      "tid": "15:47",
+      "rubrik": "Ukraina och Ryssland uppges lämna över döda soldater"
     }
   ]
 }
