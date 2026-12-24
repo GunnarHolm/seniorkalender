@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-24 03:00",
-  "utetemp": 3.9,
+  "uppdaterad": "2026-12-24 10:02",
+  "utetemp": 4.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "06:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.2
-    },
-    {
-      "tid": "12:00",
+      "tid": "13:00",
       "temp": 4,
       "ikon": "regn",
       "nederbord": 0.1
     },
     {
-      "tid": "18:00",
+      "tid": "19:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "00:00",
-      "temp": 4,
+      "tid": "01:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "07:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "22:33",
-      "rubrik": "USA och Kina förlänger tullpausen"
+      "tid": "09:44",
+      "rubrik": "Bank-id utsatta för överbelastningsattack"
     },
     {
-      "tid": "21:50",
-      "rubrik": "Virussmockan fortsätter – då väntas toppen"
+      "tid": "09:41",
+      "rubrik": "Vapenvila mellan Ukraina och Ryssland inför julhelgen"
     },
     {
-      "tid": "19:51",
-      "rubrik": "Johanna och Martinas ovanliga jultradition: ”Den viktigaste”"
+      "tid": "09:04",
+      "rubrik": "Brasilien inför turistskatt – då blir det dyrare"
     },
     {
-      "tid": "19:21",
-      "rubrik": "Flera döda i ryska attacker – Röda korsetbyggnad i lågor i Kyjiv"
+      "tid": "08:03",
+      "rubrik": "Över 60 döda efter jordskredet i Peru"
     }
   ]
 }
