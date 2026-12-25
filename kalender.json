@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-25 02:57",
-  "utetemp": 3.5,
+  "uppdaterad": "2026-12-25 09:25",
+  "utetemp": 3.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,12 +50,6 @@
   ],
   "vader": [
     {
-      "tid": "06:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "12:00",
       "temp": 4,
       "ikon": "moln",
@@ -65,10 +59,16 @@
       "tid": "18:00",
       "temp": 4,
       "ikon": "regn",
-      "nederbord": 0.2
+      "nederbord": 0.1
     },
     {
       "tid": "00:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "06:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "20:13",
-      "rubrik": "Flera kommuner måste stärka säkerhetsskydd"
+      "tid": "07:48",
+      "rubrik": "Totalförsvaret byggs ut – brister i skydd mot spionage"
     },
     {
-      "tid": "18:42",
-      "rubrik": "Oväder runt om i USA – hundratals flygavgångar inställda"
+      "tid": "06:57",
+      "rubrik": "SMHI varnar för ishalka längs Norrlandskusten"
     },
     {
-      "tid": "18:08",
-      "rubrik": "Därför firas julen i januari i Ryssland och Egypten"
+      "tid": "03:56",
+      "rubrik": "Vården anmäler få biverkningar av läkemedel"
     },
     {
-      "tid": "17:17",
-      "rubrik": "SOFF ser ökad hotbild mot försvarsindustrin: Vill försvåra Ukrainastöd"
+      "tid": "03:28",
+      "rubrik": "Allt färre äktenskap i Kina – Wang letar make åt dottern"
     }
   ]
 }
