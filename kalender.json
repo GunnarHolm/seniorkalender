@@ -1,5 +1,5 @@
 {
-  "uppdaterad": "2026-12-25 16:52",
+  "uppdaterad": "2026-12-25 21:57",
   "utetemp": 4.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
@@ -50,31 +50,39 @@
   ],
   "vader": [
     {
-      "tid": "20:00",
-      "temp": 5,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "02:00",
+      "tid": "01:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "08:00",
-      "temp": 5,
+      "tid": "07:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "14:00",
-      "temp": 7,
+      "tid": "13:00",
+      "temp": 6,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "19:00",
+      "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "21:41",
+      "rubrik": "Ryskt militärflyg misstänks ha kränkt Finlands luftrum"
+    },
+    {
+      "tid": "17:10",
+      "rubrik": "Alling: ”Avsiktligt eller ej – det är ytterst allvarligt”"
+    },
     {
       "tid": "16:30",
       "rubrik": "Region Värmland bäst på att rapportera misstänkta biverkningar"
@@ -82,14 +90,6 @@
     {
       "tid": "15:54",
       "rubrik": "Kristna firar jul i Nasaret – försöker lägga oron åt sidan"
-    },
-    {
-      "tid": "15:47",
-      "rubrik": "Felicia Hassan: ”Hade kunnat göra mycket stor skada”"
-    },
-    {
-      "tid": "13:21",
-      "rubrik": "Skjutningarna halveras – för andra året i rad"
     }
   ]
 }
