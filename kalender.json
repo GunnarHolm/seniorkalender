@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-25 21:57",
-  "utetemp": 4.2,
+  "uppdaterad": "2026-12-26 01:49",
+  "utetemp": 4.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
+      "tid": "05:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
-      "temp": 4,
+      "tid": "11:00",
+      "temp": 5,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
+      "tid": "17:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
+      "tid": "23:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
+      "tid": "00:01",
+      "rubrik": "Attacker mot Ukraina – borgmästaren manar till skydd"
+    },
+    {
+      "tid": "22:58",
+      "rubrik": "Julvapenvilan mellan Ukraina och Ryssland har löpt ut"
+    },
+    {
+      "tid": "22:29",
+      "rubrik": "Toppnamn i Assads regim gripen i Syrien"
+    },
+    {
       "tid": "21:41",
       "rubrik": "Ryskt militärflyg misstänks ha kränkt Finlands luftrum"
-    },
-    {
-      "tid": "17:10",
-      "rubrik": "Alling: ”Avsiktligt eller ej – det är ytterst allvarligt”"
-    },
-    {
-      "tid": "16:30",
-      "rubrik": "Region Värmland bäst på att rapportera misstänkta biverkningar"
-    },
-    {
-      "tid": "15:54",
-      "rubrik": "Kristna firar jul i Nasaret – försöker lägga oron åt sidan"
     }
   ]
 }
