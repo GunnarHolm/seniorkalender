@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-26 14:50",
-  "utetemp": 6.1,
+  "uppdaterad": "2026-12-26 19:30",
+  "utetemp": 6.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "18:00",
+      "tid": "22:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "00:00",
+      "tid": "04:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "06:00",
-      "temp": 6,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "12:00",
-      "temp": 6,
+      "tid": "10:00",
+      "temp": 5,
       "ikon": "regn",
       "nederbord": 0.1
+    },
+    {
+      "tid": "16:00",
+      "temp": 5,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "12:48",
-      "rubrik": "Ryskt transportflyg kränkte Finlands luftrum"
+      "tid": "17:57",
+      "rubrik": "Mellandagsrean omsprungen av Black Friday – men inte oviktig"
     },
     {
-      "tid": "10:29",
-      "rubrik": "Röda pandor hotas av jakten på sällsynta jordartsmetaller"
+      "tid": "16:48",
+      "rubrik": "Mordhot mot politiker i Israel – oron för våld växer"
     },
     {
-      "tid": "09:36",
-      "rubrik": "Kyjiv utan vatten och el efter nya ryska attacker"
+      "tid": "16:15",
+      "rubrik": "Kaos vid matudelning i Nigeria – 20 kvinnor döda"
     },
     {
-      "tid": "09:19",
-      "rubrik": "Polisen: Här blev hemvändarkvällen stökigast"
+      "tid": "15:16",
+      "rubrik": "EU-kommissionen vill sätta stopp för djurhållning i bur"
     }
   ]
 }
