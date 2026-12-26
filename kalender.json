@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-26 07:49",
-  "utetemp": 5.1,
+  "uppdaterad": "2026-12-26 14:50",
+  "utetemp": 6.1,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": 5,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "17:00",
+      "tid": "18:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "23:00",
+      "tid": "00:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "05:00",
+      "tid": "06:00",
       "temp": 6,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "12:00",
+      "temp": 6,
+      "ikon": "regn",
+      "nederbord": 0.1
     }
   ],
   "nyheter": [
     {
-      "tid": "07:35",
-      "rubrik": "Brist på personal och delar bromsar svensk försvarsindustri"
+      "tid": "12:48",
+      "rubrik": "Ryskt transportflyg kränkte Finlands luftrum"
     },
     {
-      "tid": "07:05",
-      "rubrik": "Bil kraschade in i hus i Danmark – sju tonåringar skadade"
+      "tid": "10:29",
+      "rubrik": "Röda pandor hotas av jakten på sällsynta jordartsmetaller"
     },
     {
-      "tid": "04:08",
-      "rubrik": "Nya skyfall i Ecuador – minst 17 döda"
+      "tid": "09:36",
+      "rubrik": "Kyjiv utan vatten och el efter nya ryska attacker"
     },
     {
-      "tid": "03:41",
-      "rubrik": "Svenska lastbilsjättar utmanas av Kina"
+      "tid": "09:19",
+      "rubrik": "Polisen: Här blev hemvändarkvällen stökigast"
     }
   ]
 }
