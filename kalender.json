@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-27 15:54",
-  "utetemp": 4.9,
+  "uppdaterad": "2026-12-27 20:15",
+  "utetemp": 3.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "19:00",
-      "temp": 5,
+      "tid": "23:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "01:00",
+      "tid": "05:00",
+      "temp": 4,
+      "ikon": "halvklart",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "11:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
+      "tid": "17:00",
       "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "13:00",
-      "temp": 5,
-      "ikon": "moln",
-      "nederbord": 0.0
+      "ikon": "regn",
+      "nederbord": 0.1
     }
   ],
   "nyheter": [
     {
-      "tid": "15:46",
-      "rubrik": "Tåg i Danmark evakueras – rapporter om terrorhot"
+      "tid": "19:59",
+      "rubrik": "Presentkort fortsatt obrukbara efter it-attack: ”Allvarligt”"
     },
     {
-      "tid": "15:33",
-      "rubrik": "Finland bekräftar: Nedskjutna roboten var rysk"
+      "tid": "17:48",
+      "rubrik": "Nya beskedet: Virusmätning i avloppsvattnet kan fortsätta"
     },
     {
-      "tid": "14:34",
-      "rubrik": "Polisanställd en av de ihjälskjutna i Tallkrogen"
+      "tid": "17:22",
+      "rubrik": "Sorg och ilska över Israels attack söder om Beirut"
     },
     {
-      "tid": "13:31",
-      "rubrik": "Malers: Det talar mot ett militärt svar på attacken"
+      "tid": "16:58",
+      "rubrik": "Han skrev flest motioner i riksdagen – 222 stycken"
     }
   ]
 }
