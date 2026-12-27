@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-26 19:30",
-  "utetemp": 6.4,
+  "uppdaterad": "2026-12-27 02:43",
+  "utetemp": 6.5,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "22:00",
+      "tid": "06:00",
       "temp": 6,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "04:00",
-      "temp": 6,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "10:00",
-      "temp": 5,
       "ikon": "regn",
       "nederbord": 0.1
     },
     {
-      "tid": "16:00",
+      "tid": "12:00",
+      "temp": 6,
+      "ikon": "regn",
+      "nederbord": 0.1
+    },
+    {
+      "tid": "18:00",
       "temp": 5,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "00:00",
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "17:57",
-      "rubrik": "Mellandagsrean omsprungen av Black Friday – men inte oviktig"
+      "tid": "00:59",
+      "rubrik": "Protesterna i Israel fortsätter – 31 poliser skadade"
     },
     {
-      "tid": "16:48",
-      "rubrik": "Mordhot mot politiker i Israel – oron för våld växer"
+      "tid": "22:20",
+      "rubrik": "Minuspris på el – men bara för dem med ”rätt” avtal"
     },
     {
-      "tid": "16:15",
-      "rubrik": "Kaos vid matudelning i Nigeria – 20 kvinnor döda"
+      "tid": "22:07",
+      "rubrik": "Israel slog till mot Hizbollahledare i Libanon"
     },
     {
-      "tid": "15:16",
-      "rubrik": "EU-kommissionen vill sätta stopp för djurhållning i bur"
+      "tid": "20:30",
+      "rubrik": "Polsk militär: Ryssland har kränkt Polens luftrum"
     }
   ]
 }
