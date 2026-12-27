@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-27 20:15",
-  "utetemp": 3.9,
+  "uppdaterad": "2026-12-28 00:00",
+  "utetemp": 2.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,31 +50,35 @@
   ],
   "vader": [
     {
-      "tid": "23:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "05:00",
-      "temp": 4,
-      "ikon": "halvklart",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "11:00",
+      "tid": "03:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "17:00",
+      "tid": "09:00",
       "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.1
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "15:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "21:00",
+      "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "22:09",
+      "rubrik": "Studentlistan utropar Saicic till vinnare i Serbiens presidentval"
+    },
     {
       "tid": "19:59",
       "rubrik": "Presentkort fortsatt obrukbara efter it-attack: ”Allvarligt”"
@@ -86,10 +90,6 @@
     {
       "tid": "17:22",
       "rubrik": "Sorg och ilska över Israels attack söder om Beirut"
-    },
-    {
-      "tid": "16:58",
-      "rubrik": "Han skrev flest motioner i riksdagen – 222 stycken"
     }
   ]
 }
