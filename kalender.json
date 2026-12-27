@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-27 08:54",
-  "utetemp": 6.1,
+  "uppdaterad": "2026-12-27 15:54",
+  "utetemp": 4.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "12:00",
-      "temp": 6,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "18:00",
+      "tid": "19:00",
       "temp": 5,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "00:00",
-      "temp": 3,
-      "ikon": "halvklart",
+      "tid": "01:00",
+      "temp": 4,
+      "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "06:00",
+      "tid": "07:00",
       "temp": 4,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "13:00",
+      "temp": 5,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "03:52",
-      "rubrik": "Ida lockades av IT – nu har AI tagit jobben"
+      "tid": "15:46",
+      "rubrik": "Tåg i Danmark evakueras – rapporter om terrorhot"
     },
     {
-      "tid": "03:03",
-      "rubrik": "FN-styrkor lämnar Libanon: ”Varje dag skjuts det”"
+      "tid": "15:33",
+      "rubrik": "Finland bekräftar: Nedskjutna roboten var rysk"
     },
     {
-      "tid": "00:59",
-      "rubrik": "Över 120 skadade i våldsamma protester i Tel Aviv"
+      "tid": "14:34",
+      "rubrik": "Polisanställd en av de ihjälskjutna i Tallkrogen"
     },
     {
-      "tid": "22:20",
-      "rubrik": "Minuspris på el – men bara för dem med ”rätt” avtal"
+      "tid": "13:31",
+      "rubrik": "Malers: Det talar mot ett militärt svar på attacken"
     }
   ]
 }
