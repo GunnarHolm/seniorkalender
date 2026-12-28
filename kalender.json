@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-28 03:59",
-  "utetemp": 3.0,
+  "uppdaterad": "2026-12-28 11:52",
+  "utetemp": 4.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "07:00",
+      "tid": "15:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
+      "tid": "21:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "01:00",
+      "tid": "03:00",
       "temp": 3,
       "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "09:00",
+      "temp": 2,
+      "ikon": "sol",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "03:40",
-      "rubrik": "Uppgifter: Ukraina har attackerat rysk vapenfabrik"
+      "tid": "11:50",
+      "rubrik": "Jätteaffären som kan underlätta ny kärnkraft i Sverige"
     },
     {
-      "tid": "03:17",
-      "rubrik": "Uppgifter: USA:s flygvapen inte förberett på Irankrig"
+      "tid": "11:49",
+      "rubrik": "Hyrde ut lägenheter olovligt till turister i Paris – fick miljonböter"
     },
     {
-      "tid": "03:00",
-      "rubrik": "El Niño-torkan kan tvinga Indonesien att importera ris"
+      "tid": "11:45",
+      "rubrik": "Experten: Troligt att kubanerna välkomnar en förändring"
     },
     {
-      "tid": "22:09",
-      "rubrik": "Studentlistan utropar Saicic till vinnare i Serbiens presidentval"
+      "tid": "11:39",
+      "rubrik": "Carl Bildt om attacken mot Kuba: Rätt dåraktigt"
     }
   ]
 }
