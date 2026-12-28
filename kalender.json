@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-28 00:00",
-  "utetemp": 2.9,
+  "uppdaterad": "2026-12-28 03:59",
+  "utetemp": 3.0,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "03:00",
+      "tid": "07:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "09:00",
+      "tid": "13:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "15:00",
+      "tid": "19:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "21:00",
-      "temp": 4,
+      "tid": "01:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
+      "tid": "03:40",
+      "rubrik": "Uppgifter: Ukraina har attackerat rysk vapenfabrik"
+    },
+    {
+      "tid": "03:17",
+      "rubrik": "Uppgifter: USA:s flygvapen inte förberett på Irankrig"
+    },
+    {
+      "tid": "03:00",
+      "rubrik": "El Niño-torkan kan tvinga Indonesien att importera ris"
+    },
+    {
       "tid": "22:09",
       "rubrik": "Studentlistan utropar Saicic till vinnare i Serbiens presidentval"
-    },
-    {
-      "tid": "19:59",
-      "rubrik": "Presentkort fortsatt obrukbara efter it-attack: ”Allvarligt”"
-    },
-    {
-      "tid": "17:48",
-      "rubrik": "Nya beskedet: Virusmätning i avloppsvattnet kan fortsätta"
-    },
-    {
-      "tid": "17:22",
-      "rubrik": "Sorg och ilska över Israels attack söder om Beirut"
     }
   ]
 }
