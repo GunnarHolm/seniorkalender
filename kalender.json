@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-28 11:52",
-  "utetemp": 4.4,
+  "uppdaterad": "2026-12-28 22:14",
+  "utetemp": 4.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "15:00",
+      "tid": "01:00",
       "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "21:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "03:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "09:00",
+      "tid": "07:00",
       "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "13:00",
+      "temp": 3,
+      "ikon": "sol",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "19:00",
+      "temp": 1,
       "ikon": "sol",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "11:50",
-      "rubrik": "Jätteaffären som kan underlätta ny kärnkraft i Sverige"
+      "tid": "21:52",
+      "rubrik": "Kubas president: ”Vi kommer aldrig attackera USA”"
     },
     {
-      "tid": "11:49",
-      "rubrik": "Hyrde ut lägenheter olovligt till turister i Paris – fick miljonböter"
+      "tid": "20:33",
+      "rubrik": "Över 75 000 palestinier dödade i Gazakriget"
     },
     {
-      "tid": "11:45",
-      "rubrik": "Experten: Troligt att kubanerna välkomnar en förändring"
+      "tid": "19:32",
+      "rubrik": "Tyska företag pressas av höga elpriser – överväger flytt utomlands"
     },
     {
-      "tid": "11:39",
-      "rubrik": "Carl Bildt om attacken mot Kuba: Rätt dåraktigt"
+      "tid": "19:01",
+      "rubrik": "Transportstyrelsen: Ja till Teslas självkörande bilar"
     }
   ]
 }
