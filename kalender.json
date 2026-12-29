@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-29 12:46",
-  "utetemp": 1.4,
+  "uppdaterad": "2026-12-29 20:16",
+  "utetemp": 0.1,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "16:00",
-      "temp": 1,
+      "tid": "23:00",
+      "temp": 0,
       "ikon": "sol",
       "nederbord": 0.0
     },
     {
-      "tid": "22:00",
-      "temp": 1,
-      "ikon": "sol",
+      "tid": "05:00",
+      "temp": 0,
+      "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "04:00",
+      "tid": "11:00",
       "temp": 1,
       "ikon": "halvklart",
       "nederbord": 0.0
     },
     {
-      "tid": "10:00",
-      "temp": 0,
-      "ikon": "sol",
+      "tid": "17:00",
+      "temp": 1,
+      "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "11:53",
-      "rubrik": "Sverige följde rysk robot i realtid"
+      "tid": "18:52",
+      "rubrik": "Återstart av Ringhals 3 försenas ännu en gång"
     },
     {
-      "tid": "10:54",
-      "rubrik": "Experter: Motståndet mot Trump kan växa i Latinamerika"
+      "tid": "18:39",
+      "rubrik": "Så säger vi 2027 – uttal av årtalen kan ha förändrats"
     },
     {
-      "tid": "10:10",
-      "rubrik": "USA:s attack mot Kuba – hur verkligt var det militära hotet?"
+      "tid": "18:10",
+      "rubrik": "Flera länder rasar mot USA: ”Brott mot folkrätten”"
     },
     {
-      "tid": "09:36",
-      "rubrik": "Psykologen: Så lyckas du med din vita månad"
+      "tid": "18:00",
+      "rubrik": "Fångutväxling mellan Ryssland och Ukraina – 1 400 totalt"
     }
   ]
 }
