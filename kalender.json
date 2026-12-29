@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-29 04:47",
-  "utetemp": 2.7,
+  "uppdaterad": "2026-12-29 12:46",
+  "utetemp": 1.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "08:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "14:00",
-      "temp": 3,
-      "ikon": "sol",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "20:00",
+      "tid": "16:00",
       "temp": 1,
       "ikon": "sol",
       "nederbord": 0.0
     },
     {
-      "tid": "02:00",
+      "tid": "22:00",
+      "temp": 1,
+      "ikon": "sol",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "04:00",
+      "temp": 1,
+      "ikon": "halvklart",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "10:00",
       "temp": 0,
       "ikon": "sol",
       "nederbord": 0.0
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "04:03",
-      "rubrik": "Karolinska ska ta emot fler med postcovid"
+      "tid": "11:53",
+      "rubrik": "Sverige följde rysk robot i realtid"
     },
     {
-      "tid": "03:59",
-      "rubrik": "”Det sista vi behöver är militär aggression mot Kuba”"
+      "tid": "10:54",
+      "rubrik": "Experter: Motståndet mot Trump kan växa i Latinamerika"
     },
     {
-      "tid": "00:15",
-      "rubrik": "Tusentals demonstrerade: ”De har vapen – men vi har enighet”"
+      "tid": "10:10",
+      "rubrik": "USA:s attack mot Kuba – hur verkligt var det militära hotet?"
     },
     {
-      "tid": "21:52",
-      "rubrik": "Kubas president: ”Vi kommer aldrig attackera USA”"
+      "tid": "09:36",
+      "rubrik": "Psykologen: Så lyckas du med din vita månad"
     }
   ]
 }
