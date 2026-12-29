@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-28 22:14",
-  "utetemp": 4.2,
+  "uppdaterad": "2026-12-29 04:47",
+  "utetemp": 2.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "07:00",
+      "tid": "08:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "13:00",
+      "tid": "14:00",
       "temp": 3,
       "ikon": "sol",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
+      "tid": "20:00",
       "temp": 1,
+      "ikon": "sol",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "02:00",
+      "temp": 0,
       "ikon": "sol",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
+      "tid": "04:03",
+      "rubrik": "Karolinska ska ta emot fler med postcovid"
+    },
+    {
+      "tid": "03:59",
+      "rubrik": "”Det sista vi behöver är militär aggression mot Kuba”"
+    },
+    {
+      "tid": "00:15",
+      "rubrik": "Tusentals demonstrerade: ”De har vapen – men vi har enighet”"
+    },
+    {
       "tid": "21:52",
       "rubrik": "Kubas president: ”Vi kommer aldrig attackera USA”"
-    },
-    {
-      "tid": "20:33",
-      "rubrik": "Över 75 000 palestinier dödade i Gazakriget"
-    },
-    {
-      "tid": "19:32",
-      "rubrik": "Tyska företag pressas av höga elpriser – överväger flytt utomlands"
-    },
-    {
-      "tid": "19:01",
-      "rubrik": "Transportstyrelsen: Ja till Teslas självkörande bilar"
     }
   ]
 }
