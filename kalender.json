@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-30 08:26",
-  "utetemp": 1.1,
+  "uppdaterad": "2026-12-30 16:23",
+  "utetemp": 0.7,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": 1,
+      "tid": "19:00",
+      "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "17:00",
-      "temp": 1,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "23:00",
+      "tid": "01:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "05:00",
+      "tid": "07:00",
       "temp": 3,
-      "ikon": "regn",
-      "nederbord": 1.0
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "13:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "07:59",
-      "rubrik": "Google utsatt för hackerattack"
+      "tid": "15:53",
+      "rubrik": "Inger: ”Jag är ganska envis”"
     },
     {
-      "tid": "07:16",
-      "rubrik": "Trump: Det pågår samtal med Kuba"
+      "tid": "15:48",
+      "rubrik": "Mats: ”Ät inte en banan på tvären”"
     },
     {
-      "tid": "06:55",
-      "rubrik": "Pappan flyttas till anstalten i Estland: ”En käftsmäll”"
+      "tid": "15:45",
+      "rubrik": "Evelyn: ”Ta det steg för steg”"
     },
     {
-      "tid": "06:38",
-      "rubrik": "Minst 200 gruvarbetare fast i gruva efter rysk attack"
+      "tid": "15:35",
+      "rubrik": "Ellie höll nyårslöftet: ”Bli mer socialt smidig”"
     }
   ]
 }
