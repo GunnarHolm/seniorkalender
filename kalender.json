@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-30 01:52",
-  "utetemp": -0.5,
+  "uppdaterad": "2026-12-30 08:26",
+  "utetemp": 1.1,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,14 +50,8 @@
   ],
   "vader": [
     {
-      "tid": "05:00",
-      "temp": 0,
-      "ikon": "sol",
-      "nederbord": 0.0
-    },
-    {
       "tid": "11:00",
-      "temp": 0,
+      "temp": 1,
       "ikon": "moln",
       "nederbord": 0.0
     },
@@ -69,27 +63,33 @@
     },
     {
       "tid": "23:00",
-      "temp": 2,
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "05:00",
+      "temp": 3,
+      "ikon": "regn",
+      "nederbord": 1.0
     }
   ],
   "nyheter": [
     {
-      "tid": "00:49",
-      "rubrik": "Åklagare vill stoppa Holmes försök att riva upp domen"
+      "tid": "07:59",
+      "rubrik": "Google utsatt för hackerattack"
     },
     {
-      "tid": "00:22",
-      "rubrik": "Rysk robotattack mot Ukraina – tre skadade"
+      "tid": "07:16",
+      "rubrik": "Trump: Det pågår samtal med Kuba"
     },
     {
-      "tid": "22:16",
-      "rubrik": "Så blir snöläget på populära skidorterna"
+      "tid": "06:55",
+      "rubrik": "Pappan flyttas till anstalten i Estland: ”En käftsmäll”"
     },
     {
-      "tid": "22:10",
-      "rubrik": "Italiens regering splittrad – leveranser till Ukraina väntas dröja"
+      "tid": "06:38",
+      "rubrik": "Minst 200 gruvarbetare fast i gruva efter rysk attack"
     }
   ]
 }
