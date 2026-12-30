@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-30 16:23",
-  "utetemp": 0.7,
+  "uppdaterad": "2026-12-30 22:29",
+  "utetemp": 1.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,12 +50,6 @@
   ],
   "vader": [
     {
-      "tid": "19:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
       "tid": "01:00",
       "temp": 3,
       "ikon": "moln",
@@ -63,33 +57,39 @@
     },
     {
       "tid": "07:00",
-      "temp": 3,
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
       "tid": "13:00",
-      "temp": 3,
+      "temp": 4,
       "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "19:00",
+      "temp": 3,
+      "ikon": "regn",
+      "nederbord": 0.4
     }
   ],
   "nyheter": [
     {
-      "tid": "15:53",
-      "rubrik": "Inger: ”Jag är ganska envis”"
+      "tid": "22:27",
+      "rubrik": "Nyårslöftet: ”Maxa umgänget så billigt som möjligt”"
     },
     {
-      "tid": "15:48",
-      "rubrik": "Mats: ”Ät inte en banan på tvären”"
+      "tid": "19:59",
+      "rubrik": "Myndigheter letar bidragsfuskare på Arlanda"
     },
     {
-      "tid": "15:45",
-      "rubrik": "Evelyn: ”Ta det steg för steg”"
+      "tid": "19:56",
+      "rubrik": "Falsk attackbild över Kuba spreds av svenska medier"
     },
     {
-      "tid": "15:35",
-      "rubrik": "Ellie höll nyårslöftet: ”Bli mer socialt smidig”"
+      "tid": "19:46",
+      "rubrik": "Trumps middag med allierade lockade bara sex av 14 presidenter"
     }
   ]
 }
