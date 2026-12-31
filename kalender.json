@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-31 02:50",
-  "utetemp": 1.6,
+  "uppdaterad": "2026-12-31 09:41",
+  "utetemp": 3.8,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "06:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "12:00",
-      "temp": 3,
+      "tid": "13:00",
+      "temp": 4,
       "ikon": "regn",
       "nederbord": 0.1
     },
     {
-      "tid": "18:00",
+      "tid": "19:00",
+      "temp": 3,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "01:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "00:00",
-      "temp": 2,
+      "tid": "07:00",
+      "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "23:25",
-      "rubrik": "Tillfällig vapenvila efter omfattande robotattacker"
+      "tid": "09:35",
+      "rubrik": "Gul varning för ishalka längs E4 – från Gävleborg till Härnösand"
     },
     {
-      "tid": "22:27",
-      "rubrik": "Nyårslöftet: ”Maxa umgänget så billigt som möjligt”"
+      "tid": "08:04",
+      "rubrik": "”Attackerna stegras inför och efter vapenvilan”"
     },
     {
-      "tid": "19:59",
-      "rubrik": "Myndigheter letar bidragsfuskare på Arlanda"
+      "tid": "06:46",
+      "rubrik": "Buss störtade ut för stup – många döda i Turkiet"
     },
     {
-      "tid": "19:56",
-      "rubrik": "Falsk attackbild över Kuba spreds av svenska medier"
+      "tid": "06:23",
+      "rubrik": "Klimatet 2026: ”Superlativen börjar ta slut”"
     }
   ]
 }
