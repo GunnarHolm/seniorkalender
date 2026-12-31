@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-31 09:41",
-  "utetemp": 3.8,
+  "uppdaterad": "2026-12-31 17:50",
+  "utetemp": 3.1,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "13:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "19:00",
-      "temp": 3,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "01:00",
+      "tid": "21:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
-      "temp": 3,
+      "tid": "03:00",
+      "temp": 1,
       "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "09:00",
+      "temp": 3,
+      "ikon": "regn",
+      "nederbord": 0.5
+    },
+    {
+      "tid": "15:00",
+      "temp": 3,
+      "ikon": "halvklart",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "09:35",
-      "rubrik": "Gul varning för ishalka längs E4 – från Gävleborg till Härnösand"
+      "tid": "17:34",
+      "rubrik": "”Väldigt tuff nyårshelg – trots vapenvilan”"
     },
     {
-      "tid": "08:04",
-      "rubrik": "”Attackerna stegras inför och efter vapenvilan”"
+      "tid": "17:33",
+      "rubrik": "Rekordmånga viltolyckor – polisen: ”Inte värsta peaken än”"
     },
     {
-      "tid": "06:46",
-      "rubrik": "Buss störtade ut för stup – många döda i Turkiet"
+      "tid": "17:16",
+      "rubrik": "Kubansk oppositionsledare släppt efter USA:s attack"
     },
     {
-      "tid": "06:23",
-      "rubrik": "Klimatet 2026: ”Superlativen börjar ta slut”"
+      "tid": "16:57",
+      "rubrik": "Över 4 000 poliser kommenderas ut på Berlins gator i natt"
     }
   ]
 }
