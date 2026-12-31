@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2026-12-30 22:29",
-  "utetemp": 1.4,
+  "uppdaterad": "2026-12-31 02:50",
+  "utetemp": 1.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,31 +50,35 @@
   ],
   "vader": [
     {
-      "tid": "01:00",
+      "tid": "06:00",
       "temp": 3,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "07:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "13:00",
-      "temp": 4,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "19:00",
+      "tid": "12:00",
       "temp": 3,
       "ikon": "regn",
-      "nederbord": 0.4
+      "nederbord": 0.1
+    },
+    {
+      "tid": "18:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "00:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
     }
   ],
   "nyheter": [
+    {
+      "tid": "23:25",
+      "rubrik": "Tillfällig vapenvila efter omfattande robotattacker"
+    },
     {
       "tid": "22:27",
       "rubrik": "Nyårslöftet: ”Maxa umgänget så billigt som möjligt”"
@@ -86,10 +90,6 @@
     {
       "tid": "19:56",
       "rubrik": "Falsk attackbild över Kuba spreds av svenska medier"
-    },
-    {
-      "tid": "19:46",
-      "rubrik": "Trumps middag med allierade lockade bara sex av 14 presidenter"
     }
   ]
 }
