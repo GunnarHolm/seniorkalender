@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2027-01-01 11:30",
-  "utetemp": 2.3,
+  "uppdaterad": "2027-01-01 19:36",
+  "utetemp": 0.4,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "14:00",
-      "temp": 3,
-      "ikon": "halvklart",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "20:00",
+      "tid": "23:00",
       "temp": 1,
-      "ikon": "halvklart",
+      "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "02:00",
-      "temp": 1,
-      "ikon": "halvklart",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "08:00",
+      "tid": "05:00",
       "temp": 0,
-      "ikon": "halvklart",
+      "ikon": "moln",
       "nederbord": 0.0
+    },
+    {
+      "tid": "11:00",
+      "temp": 1,
+      "ikon": "regn",
+      "nederbord": 0.8
+    },
+    {
+      "tid": "17:00",
+      "temp": 2,
+      "ikon": "regn",
+      "nederbord": 0.5
     }
   ],
   "nyheter": [
     {
-      "tid": "07:23",
-      "rubrik": "Nu kan du få bättre insyn i friskolorna"
+      "tid": "17:09",
+      "rubrik": "Rekordmånga viltolyckor i norra Sverige före och under nyår"
     },
     {
-      "tid": "07:14",
-      "rubrik": "Stökig nyårsnatt – fyrverkerier riktades mot polisen"
+      "tid": "16:44",
+      "rubrik": "Närmare 300 personer fast på färja utanför Danmark"
     },
     {
-      "tid": "06:40",
-      "rubrik": "Äldre står för 64 procent av dödsfallen i bränder 2026"
+      "tid": "16:09",
+      "rubrik": "SMHI varnar för kraftigt snöfall – uppmanar till försiktighet"
     },
     {
-      "tid": "06:08",
-      "rubrik": "20 skadade i Frankrike efter explosion vid nyårsbrasa"
+      "tid": "15:59",
+      "rubrik": "Tidigare brandman stärker brandskyddet för äldre"
     }
   ]
 }
