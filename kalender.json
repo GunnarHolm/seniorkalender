@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2027-01-01 03:56",
-  "utetemp": 1.9,
+  "uppdaterad": "2027-01-01 11:30",
+  "utetemp": 2.3,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "07:00",
-      "temp": 4,
-      "ikon": "regn",
-      "nederbord": 1.5
-    },
-    {
-      "tid": "13:00",
+      "tid": "14:00",
       "temp": 3,
-      "ikon": "sol",
+      "ikon": "halvklart",
       "nederbord": 0.0
     },
     {
-      "tid": "19:00",
-      "temp": 2,
-      "ikon": "regn",
-      "nederbord": 0.1
+      "tid": "20:00",
+      "temp": 1,
+      "ikon": "halvklart",
+      "nederbord": 0.0
     },
     {
-      "tid": "01:00",
+      "tid": "02:00",
       "temp": 1,
-      "ikon": "moln",
+      "ikon": "halvklart",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "08:00",
+      "temp": 0,
+      "ikon": "halvklart",
       "nederbord": 0.0
     }
   ],
   "nyheter": [
     {
-      "tid": "02:55",
-      "rubrik": "Fronten i Ukraina i princip oförändrad under 2026"
+      "tid": "07:23",
+      "rubrik": "Nu kan du få bättre insyn i friskolorna"
     },
     {
-      "tid": "23:35",
-      "rubrik": "Nioårig romsk flicka skjuten till döds i Ungern"
+      "tid": "07:14",
+      "rubrik": "Stökig nyårsnatt – fyrverkerier riktades mot polisen"
     },
     {
-      "tid": "23:13",
-      "rubrik": "Fyra män åtalas för brott mot mänskligheten under Bosnienkriget"
+      "tid": "06:40",
+      "rubrik": "Äldre står för 64 procent av dödsfallen i bränder 2026"
     },
     {
-      "tid": "22:54",
-      "rubrik": "2027 firas världen över – rekordfyrverkeri i Hongkong"
+      "tid": "06:08",
+      "rubrik": "20 skadade i Frankrike efter explosion vid nyårsbrasa"
     }
   ]
 }
