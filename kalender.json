@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2027-01-02 07:51",
-  "utetemp": -1.2,
+  "uppdaterad": "2027-01-02 15:08",
+  "utetemp": 0.9,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "11:00",
-      "temp": 0,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "17:00",
-      "temp": 2,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "23:00",
+      "tid": "18:00",
       "temp": 2,
       "ikon": "regn",
-      "nederbord": 0.4
+      "nederbord": 0.9
     },
     {
-      "tid": "05:00",
+      "tid": "00:00",
       "temp": 1,
       "ikon": "regn",
-      "nederbord": 0.3
+      "nederbord": 0.5
+    },
+    {
+      "tid": "06:00",
+      "temp": 1,
+      "ikon": "regn",
+      "nederbord": 0.1
+    },
+    {
+      "tid": "12:00",
+      "temp": 0,
+      "ikon": "regn",
+      "nederbord": 0.2
     }
   ],
   "nyheter": [
     {
-      "tid": "06:35",
-      "rubrik": "Uppgifter om dödade civila i Ukraina under vapenvilan"
+      "tid": "13:57",
+      "rubrik": "Efter krig, energikris och AI-hot – ekonomiska ljusglimtar"
     },
     {
-      "tid": "06:22",
-      "rubrik": "Trump efter nya attackerna mot Iran: Vill ha seger"
+      "tid": "13:31",
+      "rubrik": "Köper olagliga viktmedicinen – ringer in om kräkningar"
     },
     {
-      "tid": "05:14",
-      "rubrik": "Nära 50 dömda i insatsen ”Tosca” mot nätverket Foxtrot"
+      "tid": "13:11",
+      "rubrik": "Dödssiffran stiger efter anfallet mot Iran"
     },
     {
-      "tid": "05:07",
-      "rubrik": "Ett tankfartyg brinner i Nordsjön – stor insats"
+      "tid": "12:56",
+      "rubrik": "Cecilia Uddén: Problemet för både USA och Israel är att kriget är impopulärt"
     }
   ]
 }
