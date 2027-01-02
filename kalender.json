@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2027-01-02 01:19",
-  "utetemp": 0.6,
+  "uppdaterad": "2027-01-02 07:51",
+  "utetemp": -1.2,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,46 +50,46 @@
   ],
   "vader": [
     {
-      "tid": "04:00",
+      "tid": "11:00",
       "temp": 0,
-      "ikon": "sol",
+      "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "10:00",
-      "temp": 1,
-      "ikon": "regn",
-      "nederbord": 0.1
-    },
-    {
-      "tid": "16:00",
+      "tid": "17:00",
       "temp": 2,
       "ikon": "moln",
       "nederbord": 0.0
     },
     {
-      "tid": "22:00",
+      "tid": "23:00",
       "temp": 2,
       "ikon": "regn",
-      "nederbord": 0.5
+      "nederbord": 0.4
+    },
+    {
+      "tid": "05:00",
+      "temp": 1,
+      "ikon": "regn",
+      "nederbord": 0.3
     }
   ],
   "nyheter": [
     {
-      "tid": "00:41",
-      "rubrik": "”Presidenten bekräftar att kriget är igång igen”"
+      "tid": "06:35",
+      "rubrik": "Uppgifter om dödade civila i Ukraina under vapenvilan"
     },
     {
-      "tid": "23:55",
-      "rubrik": "USA ska ha försökt bomba Irans högste ledare Khamenei"
+      "tid": "06:22",
+      "rubrik": "Trump efter nya attackerna mot Iran: Vill ha seger"
     },
     {
-      "tid": "22:26",
-      "rubrik": "Uppgifter: USA förbereder ny attack mot Kuba"
+      "tid": "05:14",
+      "rubrik": "Nära 50 dömda i insatsen ”Tosca” mot nätverket Foxtrot"
     },
     {
-      "tid": "20:25",
-      "rubrik": "Många klockor på gator och torg går fel"
+      "tid": "05:07",
+      "rubrik": "Ett tankfartyg brinner i Nordsjön – stor insats"
     }
   ]
 }
