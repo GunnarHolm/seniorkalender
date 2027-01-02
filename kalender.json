@@ -1,6 +1,6 @@
 {
-  "uppdaterad": "2027-01-01 19:36",
-  "utetemp": 0.4,
+  "uppdaterad": "2027-01-02 01:19",
+  "utetemp": 0.6,
   "temp_kalla": "Ingaröstrand",
   "fodelsedagar": [
     {
@@ -50,25 +50,25 @@
   ],
   "vader": [
     {
-      "tid": "23:00",
-      "temp": 1,
-      "ikon": "moln",
-      "nederbord": 0.0
-    },
-    {
-      "tid": "05:00",
+      "tid": "04:00",
       "temp": 0,
-      "ikon": "moln",
+      "ikon": "sol",
       "nederbord": 0.0
     },
     {
-      "tid": "11:00",
+      "tid": "10:00",
       "temp": 1,
       "ikon": "regn",
-      "nederbord": 0.8
+      "nederbord": 0.1
     },
     {
-      "tid": "17:00",
+      "tid": "16:00",
+      "temp": 2,
+      "ikon": "moln",
+      "nederbord": 0.0
+    },
+    {
+      "tid": "22:00",
       "temp": 2,
       "ikon": "regn",
       "nederbord": 0.5
@@ -76,20 +76,20 @@
   ],
   "nyheter": [
     {
-      "tid": "17:09",
-      "rubrik": "Rekordmånga viltolyckor i norra Sverige före och under nyår"
+      "tid": "00:41",
+      "rubrik": "”Presidenten bekräftar att kriget är igång igen”"
     },
     {
-      "tid": "16:44",
-      "rubrik": "Närmare 300 personer fast på färja utanför Danmark"
+      "tid": "23:55",
+      "rubrik": "USA ska ha försökt bomba Irans högste ledare Khamenei"
     },
     {
-      "tid": "16:09",
-      "rubrik": "SMHI varnar för kraftigt snöfall – uppmanar till försiktighet"
+      "tid": "22:26",
+      "rubrik": "Uppgifter: USA förbereder ny attack mot Kuba"
     },
     {
-      "tid": "15:59",
-      "rubrik": "Tidigare brandman stärker brandskyddet för äldre"
+      "tid": "20:25",
+      "rubrik": "Många klockor på gator och torg går fel"
     }
   ]
 }
